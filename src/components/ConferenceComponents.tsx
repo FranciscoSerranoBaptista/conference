@@ -253,25 +253,27 @@ function Recognition() {
   )
 }
 
-function DecisionPractice() {
+function WhereTheWorkBegins() {
   return (
     <section className="decision-practice">
       <div className="page-width decision-practice__grid">
         <div>
-          <p className="eyebrow eyebrow--light">Try this on the next live decision</p>
-          <h2>Do not take it back.</h2>
+          <p className="eyebrow eyebrow--light">Where the work begins</p>
+          <h2>The difficult part is staying.</h2>
         </div>
-        <div className="decision-practice__questions">
-          <p>Does this genuinely require my authority?</p>
-          <p>Am I clarifying the outcome—or prescribing my route to it?</p>
-          <p>What ownership will disappear if I solve this now?</p>
-        </div>
-        <div className="decision-practice__instruction">
-          <span>One experiment</span>
+        <div className="decision-practice__reflection">
+          <p className="lede">
+            Not staying silent. Not lowering the standard. Staying present while
+            another person thinks, struggles and chooses a route you would not
+            have chosen.
+          </p>
           <p>
-            Choose one real decision. Say what must be true, name the guardrails,
-            and let another person decide how to get there. Notice what becomes
-            uncomfortable before you intervene.
+            You still answer for the outcome. What changes is that responsibility
+            no longer gives you an automatic reason to control the way there.
+          </p>
+          <p className="decision-practice__closing">
+            The moment you most want to step in is often the moment the pattern
+            becomes visible.
           </p>
         </div>
       </div>
@@ -622,7 +624,7 @@ export function ConferencePage() {
       <main>
         <Hero />
         <Recognition />
-        <DecisionPractice />
+        <WhereTheWorkBegins />
         <Responsibility />
         <WhyAGroup />
         <Experience />

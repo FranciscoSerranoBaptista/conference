@@ -505,51 +505,33 @@ a {
   font-size: clamp(3rem, 5.5vw, 5.5rem);
 }
 
-.decision-practice__questions {
-  counter-reset: questions;
-}
-
-.decision-practice__questions p {
-  position: relative;
-  margin: 0;
+.decision-practice__reflection {
+  max-width: 680px;
   border-top: 1px solid rgb(255 255 255 / 26%);
-  font-size: clamp(1.25rem, 2vw, 1.6rem);
-  font-weight: 300;
-  line-height: 1.45;
-  padding: 22px 0 22px 50px;
+  padding-top: 26px;
 }
 
-.decision-practice__questions p::before {
-  position: absolute;
-  top: 26px;
-  left: 0;
-  color: var(--orange-light);
-  content: '0' counter(questions);
-  counter-increment: questions;
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.12em;
+.decision-practice__reflection .lede {
+  margin: 0;
+  color: var(--paper);
 }
 
-.decision-practice__instruction {
-  grid-column: 2;
-  border-left: 3px solid var(--orange);
-  padding-left: 28px;
-}
-
-.decision-practice__instruction span {
-  color: var(--orange-light);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.decision-practice__instruction p {
-  max-width: 620px;
-  margin: 10px 0 0;
+.decision-practice__reflection > p:not(.lede) {
+  margin: 24px 0 0;
+  color: rgb(255 255 255 / 78%);
   font-size: 18px;
-  line-height: 1.6;
+  line-height: 1.65;
+}
+
+.decision-practice__reflection .decision-practice__closing {
+  border-left: 3px solid var(--orange);
+  color: var(--paper);
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.2vw, 2rem);
+  font-style: italic;
+  line-height: 1.45;
+  margin-top: 36px;
+  padding-left: 24px;
 }
 
 .narrow-heading {
@@ -1194,10 +1176,6 @@ a {
     padding-block: 88px;
   }
 
-  .decision-practice__instruction {
-    grid-column: 1;
-  }
-
   .shift-table {
     margin-top: 60px;
   }
@@ -1306,10 +1284,6 @@ a {
   .recognition-scene {
     grid-template-columns: 32px 1fr;
     gap: 12px;
-  }
-
-  .decision-practice__questions p {
-    font-size: 20px;
   }
 
   .experience-steps {
