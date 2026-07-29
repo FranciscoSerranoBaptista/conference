@@ -1,19 +1,18 @@
+const createMDX = require('@next/mdx')
+
+const withMDX = createMDX({})
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  // Image optimization
   images: {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [],
   },
-  
-  // Strict mode for better React development
+  pageExtensions: ['js', 'jsx', 'md', 'mdx', 'ts', 'tsx'],
   reactStrictMode: true,
-  
-  // Experimental features
   experimental: {
-    // Optimize CSS - disabled to avoid critters dependency
     optimizeCss: false,
   },
 }
 
-module.exports = nextConfig
+module.exports = withMDX(nextConfig)

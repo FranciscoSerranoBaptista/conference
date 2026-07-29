@@ -1,0 +1,305 @@
+/* ============================================================
+   FBEC — Francisco Baptista Executive Coaching
+   Design tokens: colors, typography, spacing, shadows
+   Sourced from 191122-FBEC-VSG-02.pdf (Visual Style Guide)
+   ============================================================ */
+
+/* ---------- Webfonts ---------- */
+@font-face {
+  font-family: "HK Grotesk";
+  src: url("fonts/HKGrotesk-Light.otf") format("opentype");
+  font-weight: 300; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "HK Grotesk";
+  src: url("fonts/HKGrotesk-LightItalic.otf") format("opentype");
+  font-weight: 300; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "HK Grotesk";
+  src: url("fonts/HKGrotesk-Regular.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "HK Grotesk";
+  src: url("fonts/HKGrotesk-Italic.otf") format("opentype");
+  font-weight: 400; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "HK Grotesk";
+  src: url("fonts/HKGrotesk-Medium.otf") format("opentype");
+  font-weight: 500; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "HK Grotesk";
+  src: url("fonts/HKGrotesk-MediumItalic.otf") format("opentype");
+  font-weight: 500; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "HK Grotesk";
+  src: url("fonts/HKGrotesk-SemiBold.otf") format("opentype");
+  font-weight: 600; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "HK Grotesk";
+  src: url("fonts/HKGrotesk-SemiBoldItalic.otf") format("opentype");
+  font-weight: 600; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "HK Grotesk";
+  src: url("fonts/HKGrotesk-Bold.otf") format("opentype");
+  font-weight: 700; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "HK Grotesk";
+  src: url("fonts/HKGrotesk-BoldItalic.otf") format("opentype");
+  font-weight: 700; font-style: italic; font-display: swap;
+}
+@font-face {
+  font-family: "Kano";
+  src: url("fonts/Kano.otf") format("opentype");
+  font-weight: 400; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("fonts/PlayfairDisplay-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 900; font-style: normal; font-display: swap;
+}
+@font-face {
+  font-family: "Playfair Display";
+  src: url("fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf") format("truetype");
+  font-weight: 400 900; font-style: italic; font-display: swap;
+}
+
+:root {
+  /* ---------- Brand colors (from VSG p.10) ---------- */
+  /* Pantone 541 C — deep navy */
+  --fbec-navy:        #003C71;
+  --fbec-navy-75:     #406F98;
+  --fbec-navy-50:     #7F9DB8;
+  --fbec-navy-25:     #BFCEDC;
+
+  /* Pantone 285 C — bright blue */
+  --fbec-blue:        #0072CE;
+  --fbec-blue-75:     #409ADA;
+  --fbec-blue-50:     #7FB8E7;
+  --fbec-blue-25:     #BFDCF3;
+
+  /* Pantone 021 C — orange accent */
+  --fbec-orange:      #FE5000;
+  --fbec-orange-75:   #FE7C40;
+  --fbec-orange-50:   #FFA87F;
+  --fbec-orange-25:   #FFD3BF;
+
+  /* Neutrals */
+  --fbec-ink:         #1A1A1A;  /* body text */
+  --fbec-ink-80:      #333333;
+  --fbec-ink-60:      #666666;
+  --fbec-ink-40:      #999999;  /* muted (author name on book covers) */
+  --fbec-ink-20:      #CCCCCC;
+  --fbec-ink-08:      #EBEBEB;  /* hairlines */
+  --fbec-paper:       #FFFFFF;
+  --fbec-paper-soft:  #FAFAF8;  /* off-white letterhead */
+  --fbec-paper-warm:  #F5F1EA;  /* warm paper */
+
+  /* Semantic foreground / background */
+  --fg-1: var(--fbec-ink);       /* primary text */
+  --fg-2: var(--fbec-ink-60);    /* secondary text */
+  --fg-3: var(--fbec-ink-40);    /* tertiary / captions */
+  --fg-accent: var(--fbec-orange);
+  --fg-link: var(--fbec-blue);
+  --fg-link-hover: var(--fbec-navy);
+
+  --bg-1: var(--fbec-paper);
+  --bg-2: var(--fbec-paper-soft);
+  --bg-3: var(--fbec-paper-warm);
+  --bg-navy: var(--fbec-navy);
+  --bg-blue: var(--fbec-blue);
+
+  --border-hairline: var(--fbec-ink-08);
+  --border-soft: var(--fbec-ink-20);
+  --border-strong: var(--fbec-ink);
+  --border-brand: var(--fbec-navy);
+
+  /* ---------- Typography families ---------- */
+  --font-display: "Kano", "Neutraface Display", "Futura PT", "Futura", sans-serif;
+  --font-sans:    "HK Grotesk", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-serif:   "Playfair Display", "Lora", Georgia, "Times New Roman", serif; /* book covers */
+  --font-mono:    ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* ---------- Type scale (from VSG p.8) ----------
+     VSG print sizes: Title 21pt / Subtitle 16pt / Body 12pt / Cap 9pt.
+     We translate to a web scale anchored at 16px body.            */
+  --fs-display-xl: 72px;   /* hero title */
+  --fs-display-l:  56px;
+  --fs-display-m:  40px;
+  --fs-display-s:  28px;   /* section title (Kano, uppercase) — VSG "TITLE" */
+  --fs-subtitle:   21px;   /* HK Grotesk Regular (VSG "SUBTITLE") */
+  --fs-body-l:     18px;
+  --fs-body:       16px;   /* HK Grotesk Light (VSG "BODY") */
+  --fs-body-s:     14px;
+  --fs-cap:        12px;   /* HK Grotesk Light uppercase (VSG "CAP") */
+
+  --lh-tight: 1.1;        /* @kind font */
+  --lh-display: 1.15;     /* @kind font */
+  --lh-heading: 1.2;      /* @kind font */
+  --lh-body: 1.55;        /* @kind font */ /* ≈ 22pt leading on 14pt body, per VSG */
+  --lh-loose: 1.75;       /* @kind font */
+
+  --tracking-display: 0.04em;  /* @kind font */ /* Kano is naturally wide; small positive tracking */
+  --tracking-caps:    0.22em;  /* @kind font */ /* distinctive letter-spaced caps — see Baptista wordmark */
+  --tracking-label:   0.12em;  /* @kind font */
+  --tracking-body:    0;       /* @kind font */
+
+  --fw-light: 300;        /* @kind font */
+  --fw-regular: 400;      /* @kind font */
+  --fw-medium: 500;       /* @kind font */
+  --fw-semibold: 600;     /* @kind font */
+  --fw-bold: 700;         /* @kind font */
+
+  /* ---------- Spacing (4px base) ---------- */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --space-10: 128px;
+
+  /* ---------- Radius ---------- */
+  --radius-0: 0;
+  --radius-1: 2px;
+  --radius-2: 4px;
+  --radius-3: 8px;
+  --radius-4: 16px;
+  --radius-pill: 999px;
+  --radius-card: 40px;      /* from book-cover white panel radius */
+
+  /* ---------- Shadows ---------- */
+  --shadow-0: none;
+  --shadow-1: 0 1px 2px rgba(0, 60, 113, 0.06);
+  --shadow-2: 0 4px 12px rgba(0, 60, 113, 0.08);
+  --shadow-3: 0 10px 28px rgba(0, 60, 113, 0.12);
+  --shadow-4: 0 24px 60px rgba(0, 60, 113, 0.18);
+  --shadow-hair: inset 0 0 0 1px var(--border-hairline);
+
+  /* ---------- Motion ---------- */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);     /* @kind other */
+  --ease-out:      cubic-bezier(0.22, 1, 0.36, 1); /* @kind other */
+  --ease-in:       cubic-bezier(0.4, 0, 1, 1);     /* @kind other */
+  --dur-1: 120ms;  /* @kind other */
+  --dur-2: 200ms;  /* @kind other */
+  --dur-3: 320ms;  /* @kind other */
+  --dur-4: 480ms;  /* @kind other */
+}
+
+/* ============================================================
+   Element defaults (semantic pairing of tokens)
+   Apply by adding class="fbec" to a wrapping element, or use
+   the helper classes directly.
+   ============================================================ */
+
+.fbec {
+  color: var(--fg-1);
+  background: var(--bg-1);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.fbec h1, .fbec .h1 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-display-l);
+  line-height: var(--lh-display);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: var(--fbec-navy);
+  margin: 0 0 var(--space-5);
+}
+.fbec h2, .fbec .h2 {
+  font-family: var(--font-display);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-display-s);
+  line-height: var(--lh-heading);
+  letter-spacing: var(--tracking-display);
+  text-transform: uppercase;
+  color: var(--fbec-navy);
+  margin: 0 0 var(--space-4);
+}
+.fbec h3, .fbec .h3 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-medium);
+  font-size: var(--fs-subtitle);
+  line-height: var(--lh-heading);
+  color: var(--fg-1);
+  margin: 0 0 var(--space-3);
+}
+.fbec h4, .fbec .h4 {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-semibold);
+  font-size: var(--fs-body-l);
+  line-height: var(--lh-heading);
+  color: var(--fg-1);
+  margin: 0 0 var(--space-2);
+}
+.fbec p {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--fg-1);
+  margin: 0 0 var(--space-4);
+  text-wrap: pretty;
+}
+.fbec .lede {
+  font-size: var(--fs-body-l);
+  font-weight: var(--fw-regular);
+  line-height: 1.5;
+  color: var(--fg-1);
+}
+.fbec .cap, .fbec .eyebrow {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-regular);
+  font-size: var(--fs-cap);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-caps);
+  color: var(--fbec-orange);
+}
+.fbec .wordmark {
+  /* The Baptista name lockup style — letterspaced caps */
+  font-family: var(--font-sans);
+  font-weight: var(--fw-regular);
+  letter-spacing: var(--tracking-caps);
+  text-transform: uppercase;
+}
+.fbec blockquote {
+  font-family: var(--font-sans);
+  font-weight: var(--fw-light);
+  font-size: var(--fs-body-l);
+  line-height: 1.5;
+  font-style: italic;
+  border-left: 2px solid var(--fbec-orange);
+  padding-left: var(--space-5);
+  margin: var(--space-5) 0;
+  color: var(--fg-1);
+}
+.fbec a {
+  color: var(--fg-link);
+  text-decoration: none;
+  border-bottom: 1px solid currentColor;
+  transition: color var(--dur-2) var(--ease-standard);
+}
+.fbec a:hover { color: var(--fg-link-hover); }
+
+/* Helpers */
+.fbec-bg-navy  { background: var(--fbec-navy);   color: var(--fbec-paper); }
+.fbec-bg-blue  { background: var(--fbec-blue);   color: var(--fbec-paper); }
+.fbec-bg-orange{ background: var(--fbec-orange); color: var(--fbec-paper); }
+.fbec-bg-paper { background: var(--fbec-paper-warm); color: var(--fg-1); }

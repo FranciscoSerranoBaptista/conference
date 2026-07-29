@@ -1,29 +1,19 @@
 import { type Metadata } from 'next'
-import { DM_Sans, Inter } from 'next/font/google'
-import clsx from 'clsx'
 
 import '@/styles/tailwind.css'
 
-const inter = Inter({
-  subsets: ['latin'],
-  display: 'swap',
-  variable: '--font-inter',
-})
-
-const dmSans = DM_Sans({
-  subsets: ['latin'],
-  weight: ['400', '500', '700'],
-  display: 'swap',
-  variable: '--font-dm-sans',
-})
-
 export const metadata: Metadata = {
+  metadataBase: new URL('https://conference.franciscobaptista.com'),
   title: {
     template: '%s',
-    default: 'Conference of the Birds — September 2026',
+    default: 'Conference of the Birds | Executive Peer Group for Directors',
   },
   description:
-    'A six-month peer cohort for senior leaders at the achiever ceiling. Eight sessions. Six to twelve directors and above. The next cohort begins September 2026.',
+    'A six-month online peer group for directors and senior leaders learning to remain accountable without holding everything themselves.',
+  icons: {
+    icon: '/brand/assets/fbec-mark.png',
+    apple: '/brand/assets/fbec-mark.png',
+  },
 }
 
 export default function RootLayout({
@@ -32,17 +22,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html
-      lang="en"
-      className={clsx(
-        'h-full antialiased',
-        inter.variable,
-        dmSans.variable,
-      )}
-    >
-      <body className="flex min-h-full">
-        <div className="flex w-full flex-col">{children}</div>
-      </body>
+    <html lang="en">
+      <body>{children}</body>
     </html>
   )
 }
