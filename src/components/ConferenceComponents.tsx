@@ -6,7 +6,7 @@ const recognitionScenes = [
   {
     number: '01',
     title: 'The meeting',
-    copy: 'You can see the answer before the room can. You wait, then step in. The decision improves. The team learns that the difficult calls still belong to you.',
+    copy: 'You can see the answer before the room can. You wait, then step in. The meeting moves. The team learns that the difficult calls still belong to you.',
   },
   {
     number: '02',
@@ -20,25 +20,6 @@ const recognitionScenes = [
   },
 ]
 
-const responsibilityShifts = [
-  {
-    from: 'Have the answer',
-    to: 'Build judgement in the people closest to the work',
-  },
-  {
-    from: 'Protect quality by staying close',
-    to: 'Name the standard and allow a different route to it',
-  },
-  {
-    from: 'Show care by fixing',
-    to: 'Stay present while someone else works it through',
-  },
-  {
-    from: 'Reduce risk through certainty',
-    to: 'Make a clear choice before every fact is known',
-  },
-]
-
 const experienceSteps = [
   {
     label: 'Before',
@@ -48,7 +29,7 @@ const experienceSteps = [
   {
     label: 'Monthly',
     title: 'Meet the same people',
-    copy: 'Six to eight senior leaders meet online for 90 minutes. Real choices, tensions and conversations enter the room.',
+    copy: 'Five to eight senior leaders meet online for 90 minutes. Real choices, tensions and conversations enter the room.',
   },
   {
     label: 'During',
@@ -58,7 +39,7 @@ const experienceSteps = [
   {
     label: 'Between',
     title: 'Return differently',
-    copy: 'You take one live question back into the organisation and notice what happens when the familiar response is no longer automatic.',
+    copy: 'The work continues in the situations that first brought you there. The familiar response becomes easier to see before it takes over.',
   },
 ]
 
@@ -67,9 +48,11 @@ const facts = [
   ['Length', 'Six months'],
   ['Group meetings', 'Six online meetings, 90 minutes each'],
   ['Private conversations', 'One before the group, plus two during the programme'],
-  ['Group size', 'Six to eight leaders'],
+  ['Group size', 'Five to eight leaders'],
+  ['Composition', 'Different industries, with one participant per company'],
   ['Language', 'English'],
   ['Investment', '€2,950 for one person'],
+  ['Refund', 'Full refund after the first group meeting, with no questions asked'],
   ['Decision date', '30 September 2026'],
 ]
 
@@ -77,17 +60,17 @@ const questions = [
   {
     question: 'Who is this for?',
     answer:
-      'Directors and more senior leaders who are doing well, but whose established way of succeeding is no longer enough for the role. The work requires a live willingness to examine your own part in what keeps happening. This is not a way to repair a poor performer.',
+      'Directors and more senior leaders who are doing well, but whose established way of succeeding is no longer enough for the role. The work requires a willingness to examine your own part in what keeps happening. It is not remedial development.',
   },
   {
     question: 'What if I already have a coach?',
     answer:
-      'You can keep them. A peer group reveals something different from a private conversation: how your habits appear while you listen, disagree, advise, hold back or make room for someone else. The individual conversations with Francisco connect that experience back to your situation.',
+      'The group does not need to replace them. It reveals something different from a private conversation: how your habits appear while you listen, disagree, advise, hold back or make room for someone else. The individual conversations with Francisco connect that experience back to your situation.',
   },
   {
     question: 'Can my organisation pay?',
     answer:
-      'Yes. The invoice can go to you or your organisation and can include a purchase-order number. The programme brief below is designed for a manager, HR partner or budget approver who needs the facts in one document.',
+      'Yes. The invoice can go to you or your organisation and can include a purchase-order number. The programme brief is designed for a manager, HR partner or budget approver who needs the facts in one document.',
   },
   {
     question: 'What remains confidential?',
@@ -97,7 +80,7 @@ const questions = [
   {
     question: 'What if it is not the right group?',
     answer:
-      'Fit is mutual and discussed before you join. If the first group meeting shows that the room is not right for you, a full refund is available with no questions asked.',
+      'Fit is mutual and discussed before you join. After the first group meeting, you may leave and receive a full refund, with no questions asked.',
   },
 ]
 
@@ -194,7 +177,7 @@ function Hero() {
           />
           <div className="hero__fact">
             <span>Six months</span>
-            <span>Six to eight leaders</span>
+            <span>Five to eight leaders</span>
             <span>Online · English</span>
           </div>
         </div>
@@ -202,7 +185,7 @@ function Hero() {
       <div className="page-width hero__foot">
         <span>Executive peer group</span>
         <span>For directors and above</span>
-        <span>Led from Zürich</span>
+        <span>Geneva • Bern • Zürich</span>
       </div>
     </section>
   )
@@ -218,8 +201,8 @@ function Recognition() {
         </div>
         <div className="section-body">
           <p className="lede">
-            This rarely looks like poor performance. You keep delivering. The
-            board trusts you. Your team knows you will not let the work fail.
+            This rarely looks like poor performance. You keep delivering. People
+            trust you with difficult work. Your team knows you will not let it fail.
           </p>
           <p>
             But more of your time goes into rescuing work, checking decisions and
@@ -294,20 +277,18 @@ function Responsibility() {
           </p>
         </div>
 
-        <div className="shift-table">
-          <div className="shift-table__labels" aria-hidden="true">
-            <span>What got you here</span>
-            <span>What the role asks now</span>
-          </div>
-          {responsibilityShifts.map((shift) => (
-            <div className="shift-row" key={shift.from}>
-              <p>{shift.from}</p>
-              <span className="shift-row__arrow" aria-hidden="true">
-                <Arrow />
-              </span>
-              <p>{shift.to}</p>
-            </div>
-          ))}
+        <div className="responsibility-copy">
+          <p>
+            At this level, responsibility changes shape. It means setting a
+            direction other people can use, being clear about what cannot move,
+            and remaining available when the work gets difficult.
+          </p>
+          <p>
+            It does not require you to be the most useful person in every room.
+            The question is no longer whether you could do the work better. It is
+            whether the organisation becomes more capable when the work no longer
+            depends on you.
+          </p>
         </div>
 
         <p className="big-statement">
@@ -353,7 +334,7 @@ function WhyAGroup() {
           <div className="group-principles">
             <div>
               <span>Same room</span>
-              <p>The same six to eight leaders build enough trust to move past performance.</p>
+              <p>The same five to eight leaders build enough trust to stop performing certainty.</p>
             </div>
             <div>
               <span>Real material</span>
@@ -389,8 +370,8 @@ function Experience() {
           <h2>Six months. One room.</h2>
           <p className="lede">
             Meetings combine ideas, personal reflection, guided exercises and
-            honest discussion. Nothing is recorded. Presence matters because the
-            room cannot be replayed later.
+            honest discussion. There are no recordings. The room depends on
+            everyone being there.
           </p>
         </div>
 
@@ -428,7 +409,7 @@ function Proof() {
           </blockquote>
           <blockquote>
             <p>
-              “The poems, inputs, and notes were not just techniques—they were
+              “The poems, inputs, and notes were not just techniques — they were
               little mirrors.”
             </p>
             <footer>
@@ -450,8 +431,9 @@ function Fit() {
           <p className="eyebrow">Who belongs in the room</p>
           <h2>Readiness matters more than rank.</h2>
           <p className="lede">
-            Most participants are directors or more senior leaders. Seniority gets
-            you to the threshold. Readiness determines whether the work can begin.
+            The group is for directors and more senior leaders. The title is
+            necessary; it is not sufficient. There must be a live tension in how
+            you lead that you are willing to examine.
           </p>
         </div>
         <div className="fit-columns">
@@ -487,8 +469,8 @@ function Details() {
           <p className="eyebrow">October 2026 cohort</p>
           <h2>What you need to know.</h2>
           <p>
-            The investment is stated once. The decision remains yours. If an
-            organisation is paying, the internal case is already prepared.
+            The programme brief brings the format, outcomes and terms into one
+            document for an internal decision.
           </p>
           <a
             className="document-link"
@@ -518,10 +500,10 @@ function About() {
       <div className="page-width about-grid">
         <div className="about-mark" aria-hidden="true">
           <Image
-            src="/brand/assets/fbec-mark.png"
+            src="/brand/assets/fbec-mark-white.png"
             alt=""
-            width={2392}
-            height={3267}
+            width={684}
+            height={934}
           />
         </div>
         <div className="about-copy">
@@ -538,9 +520,10 @@ function About() {
             years at Nestlé in global roles.
           </p>
           <p>
-            His stance is simple: every hypothesis remains yours to refuse, the
-            work is handed back to you, and a wrong yes is more costly than a clean
-            no.
+            He listens for what is already happening rather than arriving with a
+            model to apply. He offers what he sees, keeps every interpretation open
+            to challenge, and leaves the final authority with the person doing the
+            work.
           </p>
         </div>
       </div>
@@ -584,8 +567,8 @@ function FinalInvitation() {
         <p className="eyebrow eyebrow--light">The next group starts in October 2026</p>
         <h2>What keeps returning to you?</h2>
         <p className="lede">
-          Bring one real situation to a private conversation with Francisco. You
-          will leave with something true about it whether or not you join.
+          Bring one real situation to a private conversation with Francisco. We
+          will begin there and decide together whether this is the right room.
         </p>
         <ConferenceCta inverse />
       </div>
@@ -606,7 +589,7 @@ function Footer() {
           />
         </a>
         <div>
-          <span>Zürich · Switzerland</span>
+          <span>Geneva • Bern • Zürich</span>
           <a href="mailto:francisco@franciscobaptista.com">
             francisco@franciscobaptista.com
           </a>
