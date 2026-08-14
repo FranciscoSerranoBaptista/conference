@@ -29,7 +29,7 @@ const experienceSteps = [
   {
     label: 'Monthly',
     title: 'Meet the same people',
-    copy: 'Five to eight senior leaders meet online for 90 minutes. Real choices, tensions and conversations enter the room.',
+    copy: 'Six to eight senior leaders meet online for 90 minutes. Real choices, tensions and conversations enter the room.',
   },
   {
     label: 'During',
@@ -48,7 +48,7 @@ const facts = [
   ['Length', 'Six months'],
   ['Group meetings', 'Six online meetings, 90 minutes each'],
   ['Private conversations', 'One before the group, plus two during the programme'],
-  ['Group size', 'Five to eight leaders'],
+  ['Group size', 'Six to eight leaders'],
   ['Composition', 'Different industries, with one participant per company'],
   ['Language', 'English'],
   ['Investment', '€2,950 for one person'],
