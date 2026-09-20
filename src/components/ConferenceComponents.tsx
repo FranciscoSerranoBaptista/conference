@@ -49,11 +49,10 @@ const facts = [
   ['Group meetings', 'Six online meetings, 90 minutes each'],
   ['Private conversations', 'One before the group, plus two during the programme'],
   ['Group size', 'Six to eight leaders'],
-  ['Composition', 'Different industries, with one participant per company'],
+  ['Composition', 'Mixed industries by design. We avoid placing colleagues from the same company in one group.'],
   ['Language', 'English'],
   ['Investment', '€2,950 for one person'],
   ['Refund', 'Full refund after the first group meeting, with no questions asked'],
-  ['Decision date', '30 September 2026'],
 ]
 
 const questions = [
@@ -177,7 +176,7 @@ function Hero() {
           />
           <div className="hero__fact">
             <span>Six months</span>
-            <span>Five to eight leaders</span>
+            <span>Six to eight leaders</span>
             <span>Online · English</span>
           </div>
         </div>
@@ -185,7 +184,7 @@ function Hero() {
       <div className="page-width hero__foot">
         <span>Executive peer group</span>
         <span>For directors and above</span>
-        <span>Geneva • Bern • Zürich</span>
+        <span>Online · based in Switzerland</span>
       </div>
     </section>
   )
@@ -334,7 +333,7 @@ function WhyAGroup() {
           <div className="group-principles">
             <div>
               <span>Same room</span>
-              <p>The same five to eight leaders build enough trust to stop performing certainty.</p>
+              <p>The same six to eight leaders build enough trust to stop performing certainty.</p>
             </div>
             <div>
               <span>Real material</span>
