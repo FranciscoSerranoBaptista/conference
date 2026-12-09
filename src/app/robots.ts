@@ -6,7 +6,7 @@ export default function robots(): MetadataRoute.Robots {
       userAgent: '*',
       allow: '/',
     },
-    sitemap: 'https://conference.franciscobaptista.com/sitemap.xml',
-    host: 'https://conference.franciscobaptista.com',
+    sitemap: 'https://conference.landleadership.org/sitemap.xml',
+    host: 'https://conference.landleadership.org',
   }
 }

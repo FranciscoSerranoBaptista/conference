@@ -1,6 +1,20 @@
 import Image from 'next/image'
 
+import { facts, phrases } from '@/lib/facts'
+
 const conversationLink = 'https://calendly.com/fbaptista/conference'
+const siteUrl = 'https://conference.landleadership.org'
+const instituteUrl = 'https://www.landleadership.org'
+const instituteProgrammes = `${instituteUrl}/programmes`
+
+/** The Institute's wordmark, LAND\INSTITUTE with its purple dot, set in type. */
+function Wordmark({ light = false }: { light?: boolean }) {
+  return (
+    <span className={`wordmark ${light ? 'wordmark--light' : ''}`}>
+      {'LAND\\INSTITUTE'}
+    </span>
+  )
+}
 
 const recognitionScenes = [
   {
@@ -29,12 +43,12 @@ const experienceSteps = [
   {
     label: 'Monthly',
     title: 'Meet the same people',
-    copy: 'Six to eight senior leaders meet online for 90 minutes. Real choices, tensions and conversations enter the room.',
+    copy: `${phrases.groupSize} senior leaders meet ${facts.delivery} for ${facts.groupMeetingMinutes} minutes. Real choices, tensions and conversations enter the room.`,
   },
   {
     label: 'During',
     title: 'Make it your own',
-    copy: 'Two private 30-minute conversations help you connect what the group reveals to your own work and relationships.',
+    copy: `${phrases.privateDuring} private ${facts.privateConversationMinutes}-minute conversations help you connect what the group reveals to your own work and relationships.`,
   },
   {
     label: 'Between',
@@ -43,16 +57,18 @@ const experienceSteps = [
   },
 ]
 
-const facts = [
-  ['Starts', 'October 2026'],
-  ['Length', 'Six months'],
-  ['Group meetings', 'Six online meetings, 90 minutes each'],
-  ['Private conversations', 'One before the group, plus two during the programme'],
-  ['Group size', 'Six to eight leaders'],
+const detailRows = [
+  ['Next group', `${facts.cohort.name}. First meeting ${phrases.startsOn}`],
+  ['Meeting dates', `${phrases.sessionList} ${facts.cohort.sessions[0].slice(0, 4)}, ${facts.cohort.time}`],
+  ['Decide by', phrases.decisionsBy],
+  ['Length', phrases.length],
+  ['Group meetings', `${phrases.meetingCount} ${facts.delivery} meetings, ${facts.groupMeetingMinutes} minutes each`],
+  ['Private conversations', `One before the group, plus ${facts.privateConversationsDuring} during the programme`],
+  ['Group size', `${phrases.groupSize} leaders`],
   ['Composition', 'Mixed industries by design. We avoid placing colleagues from the same company in one group.'],
-  ['Language', 'English'],
-  ['Investment', '€2,950 for one person'],
-  ['Refund', 'Full refund after the first group meeting, with no questions asked'],
+  ['Language', facts.language],
+  ['Investment', `${phrases.price} for one person`],
+  ['Refund', facts.refund],
 ]
 
 const questions = [
@@ -79,7 +95,7 @@ const questions = [
   {
     question: 'What if it is not the right group?',
     answer:
-      'Fit is mutual and discussed before you join. After the first group meeting, you may leave and receive a full refund, with no questions asked.',
+      `Fit is mutual and discussed before you join. ${facts.refund}.`,
   },
 ]
 
@@ -97,16 +113,10 @@ function BrandHeader() {
       <div className="page-width brand-header__inner">
         <a
           className="brand-header__logo"
-          href="https://www.franciscobaptista.com"
-          aria-label="Francisco Baptista Executive Coaching"
+          href={instituteProgrammes}
+          aria-label="The Land Institute for Leadership Practice"
         >
-          <Image
-            src="/brand/assets/fbec-logo-horizontal.png"
-            alt="Francisco Baptista Executive Coaching"
-            width={731}
-            height={184}
-            priority
-          />
+          <Wordmark />
         </a>
         <nav className="brand-header__nav" aria-label="Primary navigation">
           <a href="#the-work">The work</a>
@@ -151,40 +161,37 @@ function Hero() {
     <section className="hero">
       <div className="page-width hero__grid">
         <div className="hero__copy">
-          <p className="eyebrow">Conference of the Birds · October 2026</p>
+          <p className="eyebrow">Conference of the Birds · A Land Institute programme</p>
           <h1>Lead without carrying it all.</h1>
           <p className="hero__lede">
             The job changed when you reached director level. The strategy that
             built your career—seeing the answer, taking charge, carrying the
             load—can now keep other people from taking responsibility.
           </p>
-          <p className="hero__programme">
-            A six-month peer group for directors and senior leaders learning to
-            remain accountable without holding everything themselves.
-          </p>
+          <p className="hero__programme">{phrases.programme}</p>
           <ConferenceCta />
         </div>
 
         <div className="hero__visual" aria-hidden="true">
           <Image
             className="hero__mark"
-            src="/brand/assets/fbec-mark.png"
+            src="/brand/assets/concourse-of-the-birds.jpg"
             alt=""
-            width={2392}
-            height={3267}
+            width={1340}
+            height={2000}
             priority
           />
           <div className="hero__fact">
-            <span>Six months</span>
-            <span>Six to eight leaders</span>
-            <span>Online · English</span>
+            <span>Starts {phrases.startsOn}</span>
+            <span>{phrases.groupSize} leaders</span>
+            <span>{phrases.delivery} · {facts.language}</span>
           </div>
         </div>
       </div>
       <div className="page-width hero__foot">
-        <span>Executive peer group</span>
+        <span>A Land Institute programme</span>
         <span>For directors and above</span>
-        <span>Online · based in Switzerland</span>
+        <span>{phrases.delivery} · based in {facts.base}</span>
       </div>
     </section>
   )
@@ -301,14 +308,6 @@ function Responsibility() {
 function WhyAGroup() {
   return (
     <section className="section section--warm group-section" id="the-group">
-      <Image
-        className="group-section__mark"
-        src="/brand/assets/fbec-mark.png"
-        alt=""
-        width={2392}
-        height={3267}
-        aria-hidden="true"
-      />
       <div className="page-width editorial-grid editorial-grid--foreground">
         <div className="section-heading">
           <p className="eyebrow">Why a group</p>
@@ -333,7 +332,7 @@ function WhyAGroup() {
           <div className="group-principles">
             <div>
               <span>Same room</span>
-              <p>The same six to eight leaders build enough trust to stop performing certainty.</p>
+              <p>The same {facts.groupSize} leaders build enough trust to stop performing certainty.</p>
             </div>
             <div>
               <span>Real material</span>
@@ -366,7 +365,7 @@ function Experience() {
       <div className="page-width">
         <div className="narrow-heading">
           <p className="eyebrow">The experience</p>
-          <h2>Six months. One room.</h2>
+          <h2>{phrases.length}. One room.</h2>
           <p className="lede">
             Meetings combine ideas, personal reflection, guided exercises and
             honest discussion. There are no recordings. The room depends on
@@ -465,23 +464,15 @@ function Details() {
     <section className="section section--white" id="details">
       <div className="page-width details-grid">
         <div className="details-intro">
-          <p className="eyebrow">October 2026 cohort</p>
+          <p className="eyebrow">The details</p>
           <h2>What you need to know.</h2>
           <p>
-            The programme brief brings the format, outcomes and terms into one
-            document for an internal decision.
+            If you need a programme brief for an internal decision, ask for one
+            in the first conversation.
           </p>
-          <a
-            className="document-link"
-            href="/conference-programme-brief.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Download the programme brief <Arrow />
-          </a>
         </div>
         <dl className="facts-list">
-          {facts.map(([term, detail]) => (
+          {detailRows.map(([term, detail]) => (
             <div key={term}>
               <dt>{term}</dt>
               <dd>{detail}</dd>
@@ -498,12 +489,7 @@ function About() {
     <section className="about-section">
       <div className="page-width about-grid">
         <div className="about-mark" aria-hidden="true">
-          <Image
-            src="/brand/assets/fbec-mark-white.png"
-            alt=""
-            width={684}
-            height={934}
-          />
+          <span className="about-dot" />
         </div>
         <div className="about-copy">
           <p className="eyebrow eyebrow--light">Who holds the room</p>
@@ -554,16 +540,10 @@ function Questions() {
 function FinalInvitation() {
   return (
     <section className="final-invitation">
-      <Image
-        className="final-invitation__mark"
-        src="/brand/assets/fbec-mark.png"
-        alt=""
-        width={2392}
-        height={3267}
-        aria-hidden="true"
-      />
       <div className="page-width final-invitation__inner">
-        <p className="eyebrow eyebrow--light">The next group starts in October 2026</p>
+        <p className="eyebrow eyebrow--light">
+          The next group starts on {phrases.startsOn}. Decide by {phrases.decisionsBy}.
+        </p>
         <h2>What keeps returning to you?</h2>
         <p className="lede">
           Bring one real situation to a private conversation with Francisco. We
@@ -579,16 +559,28 @@ function Footer() {
   return (
     <footer className="site-footer">
       <div className="page-width site-footer__inner">
-        <a href="https://www.franciscobaptista.com">
-          <Image
-            src="/brand/assets/fbec-logo-horizontal.png"
-            alt="Francisco Baptista Executive Coaching"
-            width={731}
-            height={184}
-          />
-        </a>
+        <div className="site-footer__brand">
+          <a href={instituteUrl} aria-label="The Land Institute for Leadership Practice">
+            <Wordmark />
+          </a>
+          <p>
+            The Conference of the Birds is a programme of{' '}
+            <a href={instituteProgrammes}>
+              the Land Institute for Leadership Practice
+            </a>
+            .
+          </p>
+          <p className="site-footer__credit">
+            Picture: <em>The Concourse of the Birds</em>, Habiballah of Sava,
+            about 1600.{' '}
+            <a href="https://www.metmuseum.org/art/collection/search/451725">
+              The Metropolitan Museum of Art
+            </a>
+            , public domain.
+          </p>
+        </div>
         <div>
-          <span>Geneva • Bern • Zürich</span>
+          <span>{phrases.places}</span>
           <a href="mailto:francisco@franciscobaptista.com">
             francisco@franciscobaptista.com
           </a>
@@ -627,31 +619,36 @@ export function ConferenceJsonLd() {
     '@context': 'https://schema.org',
     '@graph': [
       {
+        '@type': 'Organization',
+        '@id': `${instituteUrl}/#organization`,
+        name: 'The Land Institute for Leadership Practice',
+        url: instituteUrl,
+      },
+      {
         '@type': 'Person',
         '@id': 'https://franciscobaptista.com/#francisco-baptista',
         name: 'Francisco Baptista',
         url: 'https://www.franciscobaptista.com',
         jobTitle: 'Executive Coach',
+        worksFor: { '@id': `${instituteUrl}/#organization` },
         sameAs: ['https://www.linkedin.com/in/franciscoserranobaptista'],
       },
       {
         '@type': 'Service',
-        '@id': 'https://conference.franciscobaptista.com/#conference-of-the-birds',
+        '@id': `${siteUrl}/#conference-of-the-birds`,
         name: 'Conference of the Birds',
         serviceType: 'Executive leadership peer group',
-        description:
-          'A six-month online peer group for directors and senior leaders learning to remain accountable without holding everything themselves.',
-        provider: {
-          '@id': 'https://franciscobaptista.com/#francisco-baptista',
-        },
+        description: phrases.programme,
+        provider: { '@id': `${instituteUrl}/#organization` },
         areaServed: 'Worldwide',
-        url: 'https://conference.franciscobaptista.com',
-        offers: {
+        url: siteUrl,
+        offers: facts.price.currencies.map((currency) => ({
           '@type': 'Offer',
-          price: '2950',
-          priceCurrency: 'EUR',
+          price: String(facts.price.amount),
+          priceCurrency: currency,
           availability: 'https://schema.org/LimitedAvailability',
-        },
+          validThrough: facts.cohort.decisionsBy,
+        })),
       },
     ],
   }

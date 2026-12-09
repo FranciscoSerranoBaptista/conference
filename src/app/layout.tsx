@@ -1,19 +1,15 @@
 import { type Metadata } from 'next'
 
+import { phrases } from '@/lib/facts'
 import '@/styles/tailwind.css'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://conference.franciscobaptista.com'),
+  metadataBase: new URL('https://conference.landleadership.org'),
   title: {
     template: '%s',
-    default: 'Conference of the Birds | Executive Peer Group for Directors',
+    default: 'The Conference of the Birds | A Land Institute programme',
   },
-  description:
-    'A six-month online peer group for directors and senior leaders learning to remain accountable without holding everything themselves.',
-  icons: {
-    icon: '/brand/assets/fbec-mark.png',
-    apple: '/brand/assets/fbec-mark.png',
-  },
+  description: phrases.programme,
 }
 
 export default function RootLayout({

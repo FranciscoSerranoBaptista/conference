@@ -3,7 +3,7 @@ import type { MetadataRoute } from 'next'
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://conference.franciscobaptista.com',
+      url: 'https://conference.landleadership.org',
       lastModified: new Date('2026-07-29'),
       changeFrequency: 'weekly',
       priority: 1,
