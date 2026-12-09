@@ -1,11 +1,11 @@
 import Image from 'next/image'
 
-import { facts, phrases } from '@/lib/facts'
+import { facts, links, phrases } from '@/lib/facts'
 
-const conversationLink = 'https://calendly.com/fbaptista/conference'
-const siteUrl = 'https://conference.landleadership.org'
-const instituteUrl = 'https://www.landleadership.org'
-const instituteProgrammes = `${instituteUrl}/programmes`
+const conversationLink = links.booking
+const siteUrl = links.site
+const instituteUrl = links.institute
+const instituteProgrammes = links.instituteProgrammes
 
 /** The Institute's wordmark, LAND\INSTITUTE with its purple dot, set in type. */
 function Wordmark({ light = false }: { light?: boolean }) {
@@ -581,9 +581,7 @@ function Footer() {
         </div>
         <div>
           <span>{phrases.places}</span>
-          <a href="mailto:francisco@franciscobaptista.com">
-            francisco@franciscobaptista.com
-          </a>
+          <a href={`mailto:${links.email}`}>{links.email}</a>
         </div>
       </div>
     </footer>
@@ -628,10 +626,10 @@ export function ConferenceJsonLd() {
         '@type': 'Person',
         '@id': 'https://franciscobaptista.com/#francisco-baptista',
         name: 'Francisco Baptista',
-        url: 'https://www.franciscobaptista.com',
+        url: links.francisco,
         jobTitle: 'Executive Coach',
         worksFor: { '@id': `${instituteUrl}/#organization` },
-        sameAs: ['https://www.linkedin.com/in/franciscoserranobaptista'],
+        sameAs: [links.linkedin],
       },
       {
         '@type': 'Service',

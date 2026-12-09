@@ -1,16 +1,16 @@
 import { ConferencePage } from '@/components/ConferenceComponents'
-import { phrases } from '@/lib/facts'
+import { links, phrases } from '@/lib/facts'
 
 export const metadata = {
   title: 'The Conference of the Birds | A Land Institute programme',
   description: `${phrases.programme} First meeting ${phrases.startsOn}.`,
   alternates: {
-    canonical: 'https://conference.landleadership.org',
+    canonical: links.site,
   },
   openGraph: {
     title: 'Lead without carrying it all.',
     description: `The Conference of the Birds. ${phrases.programme} A Land Institute programme.`,
-    url: 'https://conference.landleadership.org',
+    url: links.site,
     siteName: 'The Conference of the Birds · Land Institute',
     type: 'website',
     images: [{ url: '/opengraph-image', width: 1200, height: 630, alt: 'The Conference of the Birds. Lead without carrying it all. A Land Institute programme.' }],

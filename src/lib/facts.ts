@@ -37,6 +37,21 @@ export const facts = {
   refund: 'Full refund after the first group meeting, with no questions asked',
 } as const
 
+/**
+ * Every address the site links to, written once. Change a link here and
+ * nowhere else.
+ */
+export const links = {
+  site: 'https://conference.landleadership.org',
+  institute: 'https://www.landleadership.org',
+  instituteProgrammes: 'https://www.landleadership.org/programmes',
+  /** Where a first conversation is booked */
+  booking: 'https://scheduler.zoom.us/francisco-baptista-z8i6jm/45-min-meeting',
+  email: 'francisco@franciscobaptista.com',
+  francisco: 'https://www.franciscobaptista.com',
+  linkedin: 'https://www.linkedin.com/in/franciscobaptistaexecutivecoach/',
+} as const
+
 const capitalise = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
 /** "Thursday 15 April 2027" (long) or "Thu 15 Apr" (short) */
