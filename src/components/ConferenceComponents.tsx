@@ -1,5 +1,7 @@
 import Image from 'next/image'
 
+import { facts, phrases } from '@/lib/facts'
+
 const conversationLink = 'https://calendly.com/fbaptista/conference'
 const siteUrl = 'https://conference.landleadership.org'
 const instituteUrl = 'https://www.landleadership.org'
@@ -41,12 +43,12 @@ const experienceSteps = [
   {
     label: 'Monthly',
     title: 'Meet the same people',
-    copy: 'Six to eight senior leaders meet online for 90 minutes. Real choices, tensions and conversations enter the room.',
+    copy: `${phrases.groupSize} senior leaders meet ${facts.delivery} for ${facts.groupMeetingMinutes} minutes. Real choices, tensions and conversations enter the room.`,
   },
   {
     label: 'During',
     title: 'Make it your own',
-    copy: 'Two private 30-minute conversations help you connect what the group reveals to your own work and relationships.',
+    copy: `${phrases.privateDuring} private ${facts.privateConversationMinutes}-minute conversations help you connect what the group reveals to your own work and relationships.`,
   },
   {
     label: 'Between',
@@ -55,16 +57,18 @@ const experienceSteps = [
   },
 ]
 
-const facts = [
-  ['Next group', 'Dates on request, in the first conversation'],
-  ['Length', 'Six months'],
-  ['Group meetings', 'Six online meetings, 90 minutes each'],
-  ['Private conversations', 'One before the group, plus two during the programme'],
-  ['Group size', 'Six to eight leaders'],
+const detailRows = [
+  ['Next group', `${facts.cohort.name}. First meeting ${phrases.startsOn}`],
+  ['Meeting dates', `${phrases.sessionList} ${facts.cohort.sessions[0].slice(0, 4)}, ${facts.cohort.time}`],
+  ['Decide by', phrases.decisionsBy],
+  ['Length', phrases.length],
+  ['Group meetings', `${phrases.meetingCount} ${facts.delivery} meetings, ${facts.groupMeetingMinutes} minutes each`],
+  ['Private conversations', `One before the group, plus ${facts.privateConversationsDuring} during the programme`],
+  ['Group size', `${phrases.groupSize} leaders`],
   ['Composition', 'Mixed industries by design. We avoid placing colleagues from the same company in one group.'],
-  ['Language', 'English'],
-  ['Investment', '€2,950 for one person'],
-  ['Refund', 'Full refund after the first group meeting, with no questions asked'],
+  ['Language', facts.language],
+  ['Investment', `${phrases.price} for one person`],
+  ['Refund', facts.refund],
 ]
 
 const questions = [
@@ -91,7 +95,7 @@ const questions = [
   {
     question: 'What if it is not the right group?',
     answer:
-      'Fit is mutual and discussed before you join. After the first group meeting, you may leave and receive a full refund, with no questions asked.',
+      `Fit is mutual and discussed before you join. ${facts.refund}.`,
   },
 ]
 
@@ -164,10 +168,7 @@ function Hero() {
             built your career—seeing the answer, taking charge, carrying the
             load—can now keep other people from taking responsibility.
           </p>
-          <p className="hero__programme">
-            A six-month peer group for directors and senior leaders learning to
-            remain accountable without holding everything themselves.
-          </p>
+          <p className="hero__programme">{phrases.programme}</p>
           <ConferenceCta />
         </div>
 
@@ -181,16 +182,16 @@ function Hero() {
             priority
           />
           <div className="hero__fact">
-            <span>Six months</span>
-            <span>Six to eight leaders</span>
-            <span>Online · English</span>
+            <span>Starts {phrases.startsOn}</span>
+            <span>{phrases.groupSize} leaders</span>
+            <span>{phrases.delivery} · {facts.language}</span>
           </div>
         </div>
       </div>
       <div className="page-width hero__foot">
         <span>A Land Institute programme</span>
         <span>For directors and above</span>
-        <span>Online · based in Switzerland</span>
+        <span>{phrases.delivery} · based in {facts.base}</span>
       </div>
     </section>
   )
@@ -331,7 +332,7 @@ function WhyAGroup() {
           <div className="group-principles">
             <div>
               <span>Same room</span>
-              <p>The same six to eight leaders build enough trust to stop performing certainty.</p>
+              <p>The same {facts.groupSize} leaders build enough trust to stop performing certainty.</p>
             </div>
             <div>
               <span>Real material</span>
@@ -364,7 +365,7 @@ function Experience() {
       <div className="page-width">
         <div className="narrow-heading">
           <p className="eyebrow">The experience</p>
-          <h2>Six months. One room.</h2>
+          <h2>{phrases.length}. One room.</h2>
           <p className="lede">
             Meetings combine ideas, personal reflection, guided exercises and
             honest discussion. There are no recordings. The room depends on
@@ -471,7 +472,7 @@ function Details() {
           </p>
         </div>
         <dl className="facts-list">
-          {facts.map(([term, detail]) => (
+          {detailRows.map(([term, detail]) => (
             <div key={term}>
               <dt>{term}</dt>
               <dd>{detail}</dd>
@@ -540,7 +541,9 @@ function FinalInvitation() {
   return (
     <section className="final-invitation">
       <div className="page-width final-invitation__inner">
-        <p className="eyebrow eyebrow--light">Dates for the next group come with the first conversation</p>
+        <p className="eyebrow eyebrow--light">
+          The next group starts on {phrases.startsOn}. Decide by {phrases.decisionsBy}.
+        </p>
         <h2>What keeps returning to you?</h2>
         <p className="lede">
           Bring one real situation to a private conversation with Francisco. We
@@ -577,7 +580,7 @@ function Footer() {
           </p>
         </div>
         <div>
-          <span>Geneva • Bern • Zürich</span>
+          <span>{phrases.places}</span>
           <a href="mailto:francisco@franciscobaptista.com">
             francisco@franciscobaptista.com
           </a>
@@ -635,17 +638,17 @@ export function ConferenceJsonLd() {
         '@id': `${siteUrl}/#conference-of-the-birds`,
         name: 'Conference of the Birds',
         serviceType: 'Executive leadership peer group',
-        description:
-          'A six-month online peer group for directors and senior leaders learning to remain accountable without holding everything themselves.',
+        description: phrases.programme,
         provider: { '@id': `${instituteUrl}/#organization` },
         areaServed: 'Worldwide',
         url: siteUrl,
-        offers: {
+        offers: facts.price.currencies.map((currency) => ({
           '@type': 'Offer',
-          price: '2950',
-          priceCurrency: 'EUR',
+          price: String(facts.price.amount),
+          priceCurrency: currency,
           availability: 'https://schema.org/LimitedAvailability',
-        },
+          validThrough: facts.cohort.decisionsBy,
+        })),
       },
     ],
   }

@@ -1,5 +1,6 @@
 import { type Metadata } from 'next'
 
+import { phrases } from '@/lib/facts'
 import '@/styles/tailwind.css'
 
 export const metadata: Metadata = {
@@ -8,8 +9,7 @@ export const metadata: Metadata = {
     template: '%s',
     default: 'The Conference of the Birds | A Land Institute programme',
   },
-  description:
-    'A six-month online peer group for directors and senior leaders learning to remain accountable without holding everything themselves.',
+  description: phrases.programme,
 }
 
 export default function RootLayout({

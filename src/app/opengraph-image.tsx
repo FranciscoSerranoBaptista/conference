@@ -1,11 +1,13 @@
 import { ImageResponse } from 'next/og'
 
+import { phrases } from '@/lib/facts'
+
 export const alt =
   'The Conference of the Birds. Lead without carrying it all. A Land Institute programme.'
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-/** The social card: the Institute's look, and no dates or price to go stale. */
+/** The social card, in the Institute's look. The start date comes from the facts module. */
 export default function OpengraphImage() {
   return new ImageResponse(
     (
@@ -55,7 +57,7 @@ export default function OpengraphImage() {
             fontSize: 28,
           }}
         >
-          <span>A six-month peer group for directors and senior leaders</span>
+          <span>{`Starts ${phrases.startsOn}`}</span>
           <span style={{ display: 'flex', alignItems: 'center', fontWeight: 700, letterSpacing: 4 }}>
             LAND\INSTITUTE
             <span
