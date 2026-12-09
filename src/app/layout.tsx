@@ -1,10 +1,10 @@
 import { type Metadata } from 'next'
 
-import { phrases } from '@/lib/facts'
+import { links, phrases } from '@/lib/facts'
 import '@/styles/tailwind.css'
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://conference.landleadership.org'),
+  metadataBase: new URL(links.site),
   title: {
     template: '%s',
     default: 'The Conference of the Birds | A Land Institute programme',
