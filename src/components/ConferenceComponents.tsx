@@ -1,358 +1,132 @@
 import Image from 'next/image'
-
+import { AppearanceToggle } from './AppearanceToggle'
+import word from './Wordmark.module.css'
 import { facts, links, phrases } from '@/lib/facts'
 
-const conversationLink = links.booking
-const siteUrl = links.site
 const instituteUrl = links.institute
-const instituteProgrammes = links.instituteProgrammes
+const siteUrl = links.site
 
-/** The Institute's wordmark, LAND\INSTITUTE with its purple dot, set in type. */
-function Wordmark({ light = false }: { light?: boolean }) {
+function Wordmark({ mark = 'A2' }: { mark?: string }) {
   return (
-    <span className={`wordmark ${light ? 'wordmark--light' : ''}`}>
-      {'LAND\\INSTITUTE'}
-    </span>
+    <a
+      href={links.institute}
+      className={word.name}
+      aria-label="The Land Institute for Leadership Practice"
+    >
+      LAND
+      <span className={word.stake} aria-hidden="true" />
+      INSTITUTE
+      <span
+        aria-hidden="true"
+        className={word.impression}
+        style={{ maskImage: `url(/marks/${mark}.png)` }}
+      />
+    </a>
   )
 }
 
-const recognitionScenes = [
-  {
-    number: '01',
-    title: 'The meeting',
-    copy: 'You can see the answer before the room can. You wait, then step in. The meeting moves. The team learns that the difficult calls still belong to you.',
-  },
-  {
-    number: '02',
-    title: 'The handover',
-    copy: 'Someone brings you work that is seventy per cent there. Revising it yourself feels faster than helping them find the missing thirty. So the work returns to your desk.',
-  },
-  {
-    number: '03',
-    title: 'The pressure',
-    copy: 'The answer is unclear and the consequences are real. You absorb the uncertainty, keep everything moving, and quietly become the place where responsibility accumulates.',
-  },
-]
-
-const experienceSteps = [
-  {
-    label: 'Before',
-    title: 'Begin in private',
-    copy: 'A private conversation with Francisco establishes what is live for you and whether this is the right room.',
-  },
-  {
-    label: 'Monthly',
-    title: 'Meet the same people',
-    copy: `${phrases.groupSize} senior leaders meet ${facts.delivery} for ${facts.groupMeetingMinutes} minutes. Real choices, tensions and conversations enter the room.`,
-  },
-  {
-    label: 'During',
-    title: 'Make it your own',
-    copy: `${phrases.privateDuring} private ${facts.privateConversationMinutes}-minute conversations help you connect what the group reveals to your own work and relationships.`,
-  },
-  {
-    label: 'Between',
-    title: 'Return differently',
-    copy: 'The work continues in the situations that first brought you there. The familiar response becomes easier to see before it takes over.',
-  },
-]
-
-const detailRows = [
-  ['Next group', `${facts.cohort.name}. First meeting ${phrases.startsOn}`],
-  ['Meeting dates', `${phrases.sessionList} ${facts.cohort.sessions[0].slice(0, 4)}, ${facts.cohort.time}`],
-  ['Decide by', phrases.decisionsBy],
-  ['Length', phrases.length],
-  ['Group meetings', `${phrases.meetingCount} ${facts.delivery} meetings, ${facts.groupMeetingMinutes} minutes each`],
-  ['Private conversations', `One before the group, plus ${facts.privateConversationsDuring} during the programme`],
-  ['Group size', `${phrases.groupSize} leaders`],
-  ['Composition', 'Mixed industries by design. We avoid placing colleagues from the same company in one group.'],
-  ['Language', facts.language],
-  ['Investment', `${phrases.price} for one person`],
-  ['Refund', facts.refund],
-]
-
-const questions = [
-  {
-    question: 'Who is this for?',
-    answer:
-      'Directors and more senior leaders who are doing well, but whose established way of succeeding is no longer enough for the role. The work requires a willingness to examine your own part in what keeps happening. It is not remedial development.',
-  },
-  {
-    question: 'What if I already have a coach?',
-    answer:
-      'The group does not need to replace them. It reveals something different from a private conversation: how your habits appear while you listen, disagree, advise, hold back or make room for someone else. The individual conversations with Francisco connect that experience back to your situation.',
-  },
-  {
-    question: 'Can my organisation pay?',
-    answer:
-      'Yes. The invoice can go to you or your organisation and can include a purchase-order number. The programme brief is designed for a manager, HR partner or budget approver who needs the facts in one document.',
-  },
-  {
-    question: 'What remains confidential?',
-    answer:
-      'What you say in the group and in private conversations stays private. If your organisation pays, it should see the difference in your decisions, conversations and way of sharing responsibility, not receive a report about you.',
-  },
-  {
-    question: 'What if it is not the right group?',
-    answer:
-      `Fit is mutual and discussed before you join. ${facts.refund}.`,
-  },
-]
-
-function Arrow() {
+function Impression({ mark }: { mark: string }) {
   return (
-    <svg aria-hidden="true" viewBox="0 0 20 20">
-      <path d="M4 10h11M11 5l5 5-5 5" />
-    </svg>
+    <span
+      aria-hidden="true"
+      className="impression"
+      style={{ maskImage: `url(/marks/${mark}.png)` }}
+    />
   )
 }
 
-function BrandHeader() {
-  return (
-    <header className="brand-header">
-      <div className="page-width brand-header__inner">
-        <a
-          className="brand-header__logo"
-          href={instituteProgrammes}
-          aria-label="The Land Institute for Leadership Practice"
-        >
-          <Wordmark />
-        </a>
-        <nav className="brand-header__nav" aria-label="Primary navigation">
-          <a href="#the-work">The work</a>
-          <a href="#the-group">The group</a>
-          <a href="#details">Details</a>
-        </nav>
-        <a className="header-invitation" href={conversationLink}>
-          Explore your fit <Arrow />
-        </a>
-      </div>
-    </header>
-  )
-}
+const reflections = [
+  [
+    'What happened',
+    'What did you ask them to decide?',
+    'What happened just before the decision came back to you?',
+  ],
+  [
+    'What’s worth keeping',
+    'When has stepping in made a real difference?',
+    'What have you seen them do when you’ve left the decision with them?',
+  ],
+  [
+    'From the other side',
+    'What do you think they understood was theirs to decide?',
+    'What have they actually told you?',
+  ],
+  [
+    'Something to test',
+    'What could you leave entirely in their hands next time?',
+    'What would you expect to happen, and what would surprise you?',
+  ],
+]
 
-function ConferenceCta({
-  inverse = false,
-  compact = false,
-}: {
-  inverse?: boolean
-  compact?: boolean
-}) {
+function Opening() {
   return (
-    <div className={`invitation ${inverse ? 'invitation--inverse' : ''}`}>
-      <a
-        className={`button-link ${compact ? 'button-link--compact' : ''}`}
-        href={conversationLink}
-      >
-        Explore whether this is your next move <Arrow />
-      </a>
-      {!compact && (
+    <section className="spread container opening" id="the-work">
+      <div>
+        <Impression mark="B2" />
+        <p className="label">The Conference of the Birds</p>
+        <h1>{phrases.question}</h1>
         <p>
-          A private conversation with Francisco about what is happening and
-          whether this is the right room. If it is not, we will say so.
+          I want them to make the call. I’m still the one who has to answer for
+          it.
         </p>
-      )}
-    </div>
-  )
-}
-
-function Hero() {
-  return (
-    <section className="hero">
-      <div className="page-width hero__grid">
-        <div className="hero__copy">
-          <p className="eyebrow">Conference of the Birds · A Land Institute programme</p>
-          <h1>Lead without carrying it all.</h1>
-          <p className="hero__lede">
-            The job changed when you reached director level. The strategy that
-            built your career—seeing the answer, taking charge, carrying the
-            load—can now keep other people from taking responsibility.
-          </p>
-          <p className="hero__programme">{phrases.programme}</p>
-          <ConferenceCta />
-        </div>
-
-        <div className="hero__visual" aria-hidden="true">
-          <Image
-            className="hero__mark"
-            src="/brand/assets/concourse-of-the-birds.jpg"
-            alt=""
-            width={1340}
-            height={2000}
-            priority
-          />
-          <div className="hero__fact">
-            <span>Starts {phrases.startsOn}</span>
-            <span>{phrases.groupSize} leaders</span>
-            <span>{phrases.delivery} · {facts.language}</span>
-          </div>
-        </div>
+        <p className="programme">{phrases.programme}</p>
+        <a href="#details">
+          Starts {phrases.startsOn}{' '}
+          <span className="dates">Dates and fees →</span>
+        </a>
       </div>
-      <div className="page-width hero__foot">
-        <span>A Land Institute programme</span>
-        <span>For directors and above</span>
-        <span>{phrases.delivery} · based in {facts.base}</span>
-      </div>
+      <aside className="paper" aria-labelledby="moment">
+        <p className="label">Take a moment</p>
+        <h2 id="moment">Think of a decision you thought you’d handed over.</h2>
+        {reflections.map(([label, first, second], index) => (
+          <details key={label} name="reflection" open={index === 0}>
+            <summary>{label}</summary>
+            <ul>
+              <li>{first}</li>
+              <li>{second}</li>
+            </ul>
+          </details>
+        ))}
+        <a href="#the-group">What could a group help me see? ↓</a>
+      </aside>
     </section>
   )
 }
 
-function Recognition() {
+function Group() {
   return (
-    <section className="section section--paper" id="the-work">
-      <div className="page-width editorial-grid">
-        <div className="section-heading">
-          <p className="eyebrow">The leadership trap</p>
-          <h2>Your strength became the bottleneck.</h2>
-        </div>
-        <div className="section-body">
-          <p className="lede">
-            This rarely looks like poor performance. You keep delivering. People
-            trust you with difficult work. Your team knows you will not let it fail.
-          </p>
-          <p>
-            But more of your time goes into rescuing work, checking decisions and
-            holding things together. Less remains for setting direction, working
-            across the organisation and growing other people’s judgement.
-          </p>
-          <p>
-            The more responsibility you take on, the more the organisation depends
-            on you. Your job now requires the opposite.
-          </p>
-
-          <div className="recognition-scenes">
-            {recognitionScenes.map((scene) => (
-              <article className="recognition-scene" key={scene.number}>
-                <span>{scene.number}</span>
-                <div>
-                  <h3>{scene.title}</h3>
-                  <p>{scene.copy}</p>
-                </div>
-              </article>
-            ))}
-          </div>
-
-          <p className="reframe">
-            These are not character flaws. They are competent responses that kept
-            working long after the role around them changed.
-          </p>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function WhereTheWorkBegins() {
-  return (
-    <section className="decision-practice">
-      <div className="page-width decision-practice__grid">
+    <section id="the-group" className="ruled">
+      <div className="container spread">
         <div>
-          <p className="eyebrow eyebrow--light">Where the work begins</p>
-          <h2>The difficult part is staying.</h2>
+          <Impression mark="F1" />
+          <p className="label">The group</p>
+          <h2>What did the others hear you say?</h2>
         </div>
-        <div className="decision-practice__reflection">
-          <p className="lede">
-            Not staying silent. Not lowering the standard. Staying present while
-            another person thinks, struggles and chooses a route you would not
-            have chosen.
+        <div>
+          <p>
+            Try telling another director how you handed over the decision. Use
+            the words you used at the time. Stop before you explain what you
+            meant.
           </p>
           <p>
-            You still answer for the outcome. What changes is that responsibility
-            no longer gives you an automatic reason to control the way there.
-          </p>
-          <p className="decision-practice__closing">
-            The moment you most want to step in is often the moment the pattern
-            becomes visible.
-          </p>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Responsibility() {
-  return (
-    <section className="section section--white">
-      <div className="page-width">
-        <div className="narrow-heading">
-          <p className="eyebrow">The director-level move</p>
-          <h2>Carry the whole. Not all the work.</h2>
-          <p className="lede">
-            You do not become less accountable. You stop proving accountability by
-            being personally involved in every consequential piece of work.
-          </p>
-        </div>
-
-        <div className="responsibility-copy">
-          <p>
-            At this level, responsibility changes shape. It means setting a
-            direction other people can use, being clear about what cannot move,
-            and remaining available when the work gets difficult.
+            Would they have gone ahead? Or would they have come back to you for
+            approval?
           </p>
           <p>
-            It does not require you to be the most useful person in every room.
-            The question is no longer whether you could do the work better. It is
-            whether the organisation becomes more capable when the work no longer
-            depends on you.
-          </p>
-        </div>
-
-        <p className="big-statement">
-          Remain responsible for the whole without making the whole depend on you.
-        </p>
-      </div>
-    </section>
-  )
-}
-
-function WhyAGroup() {
-  return (
-    <section className="section section--warm group-section" id="the-group">
-      <div className="page-width editorial-grid editorial-grid--foreground">
-        <div className="section-heading">
-          <p className="eyebrow">Why a group</p>
-          <h2>Patterns happen between people.</h2>
-        </div>
-        <div className="section-body">
-          <p className="lede">
-            A coach can give you undivided attention. A room of peers adds something
-            a private conversation cannot reproduce.
+            Part of you might want to give someone room to grow. Another part
+            knows what a mistake could cost. In the group, we listen for how
+            both come through in what you say.
           </p>
           <p>
-            Other directors recognise the pressure from inside the role. There is
-            no boss or reporting line in the room. You cannot rely on rank, take
-            over the work or retreat into being the expert.
+            Sometimes a colleague hears a condition you didn’t know you’d put on
+            the decision. Sometimes they hear a risk you were right to flag. You
+            get to ask them which words gave them that impression.
           </p>
           <p>
-            The habit becomes visible in how you listen, disagree, advise, hold
-            back—or make room for someone else. The group is not incidental to the
-            work. It is where the work can be seen.
+            <em>
+              Whose reading would you want to check when you get back to work?
+            </em>
           </p>
-
-          <div className="group-principles">
-            <div>
-              <span>Same room</span>
-              <p>The same {facts.groupSize} leaders build enough trust to stop performing certainty.</p>
-            </div>
-            <div>
-              <span>Real material</span>
-              <p>Current choices, difficult conversations and moments of pressure enter the room.</p>
-            </div>
-            <div>
-              <span>No spectators</span>
-              <p>You learn from what happens between people, not only from talking about leadership.</p>
-            </div>
-          </div>
-
-          <aside className="name-note">
-            <p className="name-note__label">The name</p>
-            <p>
-              In Attar’s Persian poem, a group of birds searches for the leader it
-              believes it lacks. What they find at the end is not another answer
-              outside themselves. The group has made something visible that none
-              of them could see alone.
-            </p>
-          </aside>
         </div>
       </div>
     </section>
@@ -361,27 +135,165 @@ function WhyAGroup() {
 
 function Experience() {
   return (
-    <section className="section section--white" id="experience">
-      <div className="page-width">
-        <div className="narrow-heading">
-          <p className="eyebrow">The experience</p>
-          <h2>{phrases.length}. One room.</h2>
-          <p className="lede">
-            Meetings combine ideas, personal reflection, guided exercises and
-            honest discussion. There are no recordings. The room depends on
-            everyone being there.
+    <section id="experience" data-theme="dark-raised">
+      <div className="container spread">
+        <div>
+          <p className="label">How it works</p>
+          <h2>{phrases.length} with the same group of leaders</h2>
+          <p>
+            {phrases.groupSize} directors and senior leaders from different
+            industries meet {facts.delivery}. We avoid putting colleagues from
+            the same company in one group.
+          </p>
+          <p>We ask everyone to come to each meeting. We don’t record them.</p>
+        </div>
+        <div className="steps">
+          <h3>Start in private</h3>
+          <p>
+            Talk with Francisco about a situation you keep coming back to.
+            Together you’ll decide whether this group could help.
+          </p>
+          <h3>Bring it to the group</h3>
+          <p>
+            Each meeting lasts {facts.groupMeetingMinutes} minutes. We use short
+            readings, guided exercises and conversation to look at decisions
+            people are making now.
+          </p>
+          <h3>Try something at work</h3>
+          <p>
+            For instance, agree on a decision someone can make without checking
+            with you. Ask them afterwards when they felt free to act and when
+            they hesitated. Bring back what you both noticed.
+          </p>
+          <h3>Take time on your own</h3>
+          <p>
+            You also have {facts.privateConversationsDuring} private{' '}
+            {facts.privateConversationMinutes}-minute conversations with
+            Francisco during the programme. You can explore what came up for you
+            in the group and what’s changing at work.
           </p>
         </div>
+      </div>
+    </section>
+  )
+}
 
-        <div className="experience-steps">
-          {experienceSteps.map((step) => (
-            <article key={step.label}>
-              <span>{step.label}</span>
-              <h3>{step.title}</h3>
-              <p>{step.copy}</p>
-            </article>
-          ))}
+function Birds() {
+  return (
+    <section className="spread container story">
+      <div>
+        <p className="label">Why the Conference of the Birds?</p>
+        <h2>Who sings with the nightingale?</h2>
+        <p>
+          In Attar’s <cite>Conference of the Birds</cite>, the nightingale can’t
+          imagine leaving the rose. Only the rose understands him. Without her,
+          he fears he’ll lose his song.
+        </p>
+        <p>Attar never tells us how the nightingale says goodbye.</p>
+        <p>
+          We hear him again when the birds have set out. Frightened by the road
+          ahead, they crowd around their guide. Before the hoopoe can speak, the
+          nightingale and the dove sing together. The whole gathering is moved.
+        </p>
+        <p>His voice has come with him. And now he has someone to sing with.</p>
+        <p>
+          <em>
+            What would you want to keep about the way you lead, even if you
+            shared more of the work?
+          </em>
+        </p>
+      </div>
+      <figure>
+        <Image
+          src="/brand/assets/concourse-of-the-birds.jpg"
+          alt="Birds gather around the hoopoe in a wooded clearing."
+          width={1340}
+          height={2000}
+          sizes="(max-width: 400px) 90vw, 340px"
+        />
+        <figcaption>
+          <a href={links.painting}>The Concourse of the Birds</a> · Habiballah
+          of Sava, about 1600. The Metropolitan Museum of Art, public domain.
+        </figcaption>
+      </figure>
+    </section>
+  )
+}
+
+const detailRows = [
+  ['Next group', `${facts.cohort.name}. First meeting ${phrases.startsOn}`],
+  [
+    'Meeting dates',
+    `${phrases.sessionList} ${facts.cohort.sessions[0].slice(0, 4)}, ${facts.cohort.time}`,
+  ],
+  ['Decide by', phrases.decisionsBy],
+  ['Length', phrases.length],
+  [
+    'Group meetings',
+    `${phrases.meetingCount} ${facts.delivery} meetings, ${facts.groupMeetingMinutes} minutes each`,
+  ],
+  [
+    'Private conversations',
+    `One before the group, plus ${facts.privateConversationsDuring} during the programme`,
+  ],
+  ['Group size', `${phrases.groupSize} leaders`],
+  [
+    'Composition',
+    'Mixed industries by design. We avoid placing colleagues from the same company in one group.',
+  ],
+  ['Language', facts.language],
+  ['Fee', `${phrases.price} for one person`],
+  ['Refund', facts.refund],
+]
+
+const questions = [
+  [
+    'Who is this for?',
+    'Directors and senior leaders who want to examine their own part in a situation at work. You’ll need a decision or conversation you’re willing to bring to the group and room to try something between meetings.',
+  ],
+  [
+    'When would you suggest something else?',
+    'If you need immediate support in a crisis, a course in a specific skill or help with a performance issue your employer has raised, tell Francisco when you speak. The group is designed for people who choose to take part.',
+  ],
+  [
+    'What if I already have a coach?',
+    'You can keep working with your coach. The group gives you a chance to hear how other people experience you as you listen, disagree, offer advice or hold back.',
+  ],
+  [
+    'Can my organisation pay?',
+    'Yes. We can invoice you or your organisation and include a purchase order number. Ask Francisco for a programme brief if someone else needs to approve the fee.',
+  ],
+  [
+    'What stays confidential?',
+    'What you say in the group and in private conversations stays private. We don’t send your employer a report about you, even if they pay.',
+  ],
+  ['What if I change my mind?', facts.refund + '.'],
+]
+
+function Details() {
+  return (
+    <section id="details" className="ruled">
+      <div className="container spread">
+        <div>
+          <Impression mark="E8" />
+          <p className="label">{facts.cohort.name}</p>
+          <h2>Dates and fees</h2>
+          <p>
+            Decide by {phrases.decisionsBy}. If you need a programme brief for
+            your organisation, ask Francisco when you speak.
+          </p>
+          <a className="action" href={links.booking}>
+            Book a conversation →
+          </a>
         </div>
+        <dl>
+          {detailRows.map(([term, detail]) => (
+            <div key={term}>
+              <dt>{term}</dt>
+              <dd>{detail}</dd>
+            </div>
+          ))}
+        </dl>
       </div>
     </section>
   )
@@ -389,16 +301,16 @@ function Experience() {
 
 function Proof() {
   return (
-    <section className="proof-section" aria-labelledby="proof-heading">
-      <div className="page-width">
-        <p className="eyebrow" id="proof-heading">
+    <section className="ruled" aria-labelledby="proof-heading">
+      <div className="container voices">
+        <p className="label" id="proof-heading">
           From the room
         </p>
-        <div className="proof-grid">
+        <div className="spread quotes">
           <blockquote>
             <p>
-              “I learned a lot about myself and have moved on from where I was in
-              the spring of 2025.”
+              “I learned a lot about myself and have moved on from where I was
+              in the spring of 2025.”
             </p>
             <footer>
               <span>SVP, Pharmaceutical Industry</span>
@@ -421,194 +333,113 @@ function Proof() {
   )
 }
 
-function Fit() {
+function Facilitator() {
   return (
-    <section className="section section--paper">
-      <div className="page-width fit-grid">
-        <div>
-          <p className="eyebrow">Who belongs in the room</p>
-          <h2>Readiness matters more than rank.</h2>
-          <p className="lede">
-            The group is for directors and more senior leaders. The title is
-            necessary; it is not sufficient. There must be a live tension in how
-            you lead that you are willing to examine.
-          </p>
-        </div>
-        <div className="fit-columns">
-          <div>
-            <h3>This may be the right room if</h3>
-            <ul>
-              <li>You are succeeding, but the way you succeed has become costly.</li>
-              <li>You can see the pattern and still repeat it under pressure.</li>
-              <li>You are willing to be known by peers, not merely impressive to them.</li>
-              <li>You want a change that reaches beyond another leadership framework.</li>
-            </ul>
-          </div>
-          <div>
-            <h3>It is probably not the right room if</h3>
-            <ul>
-              <li>You primarily want techniques, templates or an action-plan course.</li>
-              <li>Your organisation is sending you to correct a performance problem.</li>
-              <li>You need immediate stabilisation during an acute personal crisis.</li>
-              <li>You are not willing to examine your own part in what is happening.</li>
-            </ul>
-          </div>
-        </div>
+    <section className="container spread">
+      <div>
+        <Impression mark="H5" />
+        <p className="label">Who leads the group?</p>
+        <h2>Francisco Baptista</h2>
       </div>
-    </section>
-  )
-}
-
-function Details() {
-  return (
-    <section className="section section--white" id="details">
-      <div className="page-width details-grid">
-        <div className="details-intro">
-          <p className="eyebrow">The details</p>
-          <h2>What you need to know.</h2>
-          <p>
-            If you need a programme brief for an internal decision, ask for one
-            in the first conversation.
-          </p>
-        </div>
-        <dl className="facts-list">
-          {detailRows.map(([term, detail]) => (
-            <div key={term}>
-              <dt>{term}</dt>
-              <dd>{detail}</dd>
-            </div>
-          ))}
-        </dl>
-      </div>
-    </section>
-  )
-}
-
-function About() {
-  return (
-    <section className="about-section">
-      <div className="page-width about-grid">
-        <div className="about-mark" aria-hidden="true">
-          <span className="about-dot" />
-        </div>
-        <div className="about-copy">
-          <p className="eyebrow eyebrow--light">Who holds the room</p>
-          <h2>Francisco Baptista</h2>
-          <p className="lede">
-            Francisco has worked with senior leaders since 2011. His work is built
-            for the moment when expertise has stopped being the answer and the
-            person behind the role needs room to think.
-          </p>
-          <p>
-            He has worked with 324 clients for more than 2,500 hours, across 14
-            countries and more than 19 industries. Before this work, he spent 13
-            years at Nestlé in global roles.
-          </p>
-          <p>
-            He listens for what is already happening rather than arriving with a
-            model to apply. He offers what he sees, keeps every interpretation open
-            to challenge, and leaves the final authority with the person doing the
-            work.
-          </p>
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function Questions() {
-  return (
-    <section className="section section--paper">
-      <div className="page-width questions-grid">
-        <div>
-          <p className="eyebrow">Questions people ask</p>
-          <h2>Before you decide</h2>
-        </div>
-        <div className="questions-list">
-          {questions.map((item, index) => (
-            <details key={item.question} open={index === 0}>
-              <summary>{item.question}</summary>
-              <p>{item.answer}</p>
-            </details>
-          ))}
-        </div>
-      </div>
-    </section>
-  )
-}
-
-function FinalInvitation() {
-  return (
-    <section className="final-invitation">
-      <div className="page-width final-invitation__inner">
-        <p className="eyebrow eyebrow--light">
-          The next group starts on {phrases.startsOn}. Decide by {phrases.decisionsBy}.
+      <div>
+        <p>
+          Francisco listens for the moment when people hear the same
+          conversation differently. He’ll tell you what he noticed and ask where
+          you see it differently.
         </p>
-        <h2>What keeps returning to you?</h2>
-        <p className="lede">
-          Bring one real situation to a private conversation with Francisco. We
-          will begin there and decide together whether this is the right room.
+        <p>
+          Before he began working with senior leaders in 2011, he spent 13 years
+          in global roles at Nestlé. He’s since worked with 324 clients across
+          14 countries and more than 19 industries, with over 2,500 hours of
+          coaching.
         </p>
-        <ConferenceCta inverse />
+        <a href={links.francisco}>More about Francisco →</a>
       </div>
     </section>
   )
 }
 
-function Footer() {
+function ConferenceHeader() {
   return (
-    <footer className="site-footer">
-      <div className="page-width site-footer__inner">
-        <div className="site-footer__brand">
-          <a href={instituteUrl} aria-label="The Land Institute for Leadership Practice">
-            <Wordmark />
-          </a>
-          <p>
-            The Conference of the Birds is a programme of{' '}
-            <a href={instituteProgrammes}>
-              the Land Institute for Leadership Practice
-            </a>
-            .
-          </p>
-          <p className="site-footer__credit">
-            Picture: <em>The Concourse of the Birds</em>, Habiballah of Sava,
-            about 1600.{' '}
-            <a href="https://www.metmuseum.org/art/collection/search/451725">
-              The Metropolitan Museum of Art
-            </a>
-            , public domain.
-          </p>
-        </div>
-        <div>
-          <span>{phrases.places}</span>
-          <a href={`mailto:${links.email}`}>{links.email}</a>
-        </div>
+    <header className="masthead" data-theme="page">
+      <div className="container top">
+        <Wordmark mark="B2" />
+        <nav aria-label="Programme">
+          <a href="#the-work">The work</a>
+          <a href="#the-group">The group</a>
+          <a href="#experience">How it works</a>
+          <a href="#details">Dates and fees</a>
+        </nav>
+        <a
+          className="book"
+          href={links.booking}
+          aria-label="Book a conversation with Francisco"
+        >
+          Book<span> a conversation</span> →
+        </a>
+        <AppearanceToggle />
       </div>
-    </footer>
+    </header>
   )
 }
 
 export function ConferencePage() {
   return (
-    <div className="conference-site">
+    <>
       <ConferenceJsonLd />
-      <BrandHeader />
+      <ConferenceHeader />
       <main>
-        <Hero />
-        <Recognition />
-        <WhereTheWorkBegins />
-        <Responsibility />
-        <WhyAGroup />
+        <Opening />
+        <Group />
         <Experience />
+        <Birds />
         <Proof />
-        <Fit />
+        <Facilitator />
         <Details />
-        <About />
-        <Questions />
-        <FinalInvitation />
+        <section className="ruled">
+          <div className="container spread">
+            <h2>Before you decide</h2>
+            <div>
+              {questions.map(([question, answer], index) => (
+                <details key={question} open={index === 0}>
+                  <summary>{question}</summary>
+                  <p>{answer}</p>
+                </details>
+              ))}
+            </div>
+          </div>
+        </section>
+        <section data-theme="dark-raised">
+          <div className="container spread">
+            <div>
+              <Impression mark="B2" />
+              <h2>Which decision would you bring?</h2>
+            </div>
+            <div>
+              <p>
+                Start with a private conversation with Francisco. Tell him what
+                happened and what you’re still turning over. You’ll decide
+                together whether to join the group.
+              </p>
+              <a className="action" href={links.booking}>
+                Book a conversation →
+              </a>
+              <p className="contact">
+                Or write to <a href={`mailto:${links.email}`}>{links.email}</a>
+              </p>
+            </div>
+          </div>
+        </section>
       </main>
-      <Footer />
-    </div>
+      <footer className="container end">
+        <Wordmark />
+        <p>
+          The Conference of the Birds is a{' '}
+          <a href={links.instituteProgrammes}>Land Institute programme</a>.
+        </p>
+        <span>{phrases.places}</span>
+      </footer>
+    </>
   )
 }
 

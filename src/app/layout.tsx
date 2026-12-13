@@ -1,6 +1,7 @@
 import { type Metadata } from 'next'
 
 import { links, phrases } from '@/lib/facts'
+import { APPEARANCE_SCRIPT } from '@/lib/appearance'
 import '@/styles/tailwind.css'
 
 export const metadata: Metadata = {
@@ -18,7 +19,10 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
+    <html lang="en" data-appearance="light" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: APPEARANCE_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   )

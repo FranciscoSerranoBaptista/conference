@@ -42,6 +42,7 @@ export const facts = {
  * nowhere else.
  */
 export const links = {
+  painting: 'https://www.metmuseum.org/art/collection/search/451725',
   site: 'https://conference.landleadership.org',
   institute: 'https://www.landleadership.org',
   instituteProgrammes: 'https://www.landleadership.org/programmes',
@@ -84,6 +85,7 @@ const lastSession = cohort.sessions[cohort.sessions.length - 1]
 
 /** Ready-made phrases, so the copy never retypes a fact */
 export const phrases = {
+  question: 'Why does the decision keep coming back to me?',
   length: capitalise(facts.length),
   groupSize: capitalise(facts.groupSize),
   privateDuring: capitalise(facts.privateConversationsDuring),
