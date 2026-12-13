@@ -1,0 +1,176 @@
+/* The Land Institute · Earth and Dusk. Fonts are self-hosted in globals.css. */
+:root {
+  --palette-white: #ffffff;
+
+  /* Calibre and Roboto Mono are self-hosted; see globals.css */
+  --font-family-display: "Calibre", "Helvetica Neue", Arial, sans-serif;
+  --font-family-sans: "Calibre", "Helvetica Neue", Arial, sans-serif;
+  --font-family-serif: "Calibre", "Helvetica Neue", Arial, sans-serif;
+  --font-family-mono: "Roboto Mono", ui-monospace, Menlo, monospace;
+
+  /* ---------- 2. Semantic: typography ---------- */
+  --font-display: var(--font-family-display);
+  --font-ui: var(--font-family-sans);
+  --font-body: var(--font-family-serif);
+  --font-label: var(--font-family-mono);
+
+  /* Calibre sets small; the scale steps up ~1 notch from the serif build.
+     --type-scale multiplies every text size below. 1 = the original design. */
+  --type-scale: 1.125;
+  --text-3xs: calc(0.6875rem * var(--type-scale)); /* 11 at scale 1 */
+  --text-2xs: calc(0.75rem * var(--type-scale));   /* 12 */
+  --text-xs: calc(0.875rem * var(--type-scale));   /* 14 */
+  --text-sm: calc(0.9375rem * var(--type-scale));  /* 15 */
+  --text-base: calc(1.0625rem * var(--type-scale));/* 17 */
+  --text-md: calc(1.25rem * var(--type-scale));    /* 20  article body */
+  --text-lg: calc(1.375rem * var(--type-scale));   /* 22 */
+  --text-xl: calc(1.75rem * var(--type-scale));    /* 28 */
+  --text-2xl: calc(2.25rem * var(--type-scale));   /* 36 */
+  --text-3xl: calc(clamp(2.25rem, 1.5rem + 2.5vw, 3.25rem) * var(--type-scale));
+  --text-display: calc(clamp(3rem, 1.25rem + 5.5vw, 5.25rem) * var(--type-scale)); /* 84 = SL large title */
+
+  --leading-tight: 1.02;
+  --leading-snug: 1.2;
+  --leading-normal: 1.45;
+  --leading-relaxed: 1.55;
+
+  --tracking-tight: 0;
+  --tracking-normal: 0;
+  --tracking-label: 0.08em;
+  --tracking-title: 0.1em;   /* NEW: SL titles, +10 */
+  --case-title: uppercase;   /* NEW: SL titles are always uppercase */
+
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+  --weight-light: 300;       /* NEW: hero body */
+
+  /* ---------- 2. Semantic: space, shape, motion ---------- */
+  --space-0: 0;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  /* Hard edges. Only the dot is round. */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-pill: 0;
+  --radius-dot: 50%;         /* NEW */
+
+  --border-hairline: 1px;
+
+  --duration-fast: 120ms;
+  --duration-base: 220ms;
+  --ease-standard: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* ---------- 2. Semantic: layout ---------- */
+  --layout-max: 72rem;
+  --layout-gutter: clamp(1rem, 4vw, 3.5rem);
+  --layout-columns: 12;
+  --layout-gap: var(--space-6);
+  --measure-body: calc(38rem * var(--type-scale)); /* keeps line length as text grows */
+  --measure-lede: calc(34rem * var(--type-scale));
+
+  /* ---------- 3. Component tokens ---------- */
+  --header-height: calc(3.5rem * var(--type-scale));
+  --pill-height: calc(1.75rem * var(--type-scale));
+  --pill-padding-x: var(--space-3);
+  --pill-font-size: var(--text-3xs);
+  --pill-font: var(--font-label);        /* NEW: nav pills read as mono stamps */
+  --pill-case: uppercase;                /* NEW */
+  --pill-overlap: -1px;                  /* NEW: adjacent pills share a border */
+  --table-row-height: calc(2.5rem * var(--type-scale));
+  --table-font-size: var(--text-xs);
+  --toc-width: calc(12rem * var(--type-scale));
+  --meta-width: calc(12rem * var(--type-scale));
+  --card-visual-ratio: 4 / 3;
+  --featured-visual-ratio: 5 / 4;
+}
+
+/* Earth. The appearance switch sets the palette for all reading surfaces. */
+:root {
+  color-scheme: light;
+  --color-bg: #f6eedc;
+  --color-bg-raised: #fff7e8;
+  --color-bg-sunken: #ede1ca;
+  --color-fg: #362236;
+  --color-fg-muted: #594356;
+  --color-fg-subtle: #705865;
+  --color-accent: #a0391b;
+  --mark-color: #be411c;
+  --color-card: #efd397;
+  --color-band: #422339;
+  --color-band-accent: #f9b678;
+  --color-visual-3: #da9557;
+  --color-visual-4: #86506a;
+  --paper-grain: .082;
+  --paper-blend: multiply;
+}
+
+/* Dusk */
+:root[data-appearance="dark"] {
+  color-scheme: dark;
+  --color-bg: #262138;
+  --color-bg-raised: #39304d;
+  --color-bg-sunken: #302940;
+  --color-fg: #faf0dc;
+  --color-fg-muted: #e6d7cd;
+  --color-fg-subtle: #c9baca;
+  --color-accent: #f5c486;
+  --mark-color: #ffb360;
+  --color-card: #42395e;
+  --color-band: #e8dece;
+  --color-band-accent: #98341c;
+  --color-visual-3: #ba9dd2;
+  --color-visual-4: #ffb360;
+  --paper-grain: .187;
+  --paper-blend: soft-light;
+}
+
+/* The perspective and paper credits use the contrasting paper. */
+[data-theme="dark-raised"] {
+  --color-fg: var(--page-paper);
+  --color-bg: var(--color-band);
+  --color-accent: var(--color-band-accent);
+  --color-fg-muted: var(--color-fg);
+  --color-fg-subtle: var(--color-fg);
+}
+
+:root {
+  --page-paper: var(--color-bg);
+  --color-visual-1: var(--color-accent);
+  --color-visual-2: var(--color-fg);
+  --color-visual-grid: var(--color-rule);
+  --color-visual-bg: var(--color-bg-sunken);
+}
+
+:root, [data-theme="dark-raised"] {
+  --color-rule: color-mix(in srgb, var(--color-fg) 32%, transparent);
+  --color-rule-strong: var(--color-fg);
+  --color-pill-bg: transparent;
+  --color-pill-bg-hover: var(--color-fg);
+  --color-pill-fg: var(--color-fg);
+  --color-pill-fg-hover: var(--color-bg);
+  --color-pill-border: var(--color-fg);
+  --color-tag-bg: var(--color-accent);
+  --color-tag-fg: var(--color-bg);
+  --color-button-bg: var(--color-accent);
+  --color-button-fg: var(--color-bg);
+  --color-link: var(--color-fg);
+  --color-link-underline: var(--color-accent);
+  --color-focus: var(--color-accent);
+  --color-selection: var(--color-accent);
+  --color-selection-fg: var(--color-bg);
+}
