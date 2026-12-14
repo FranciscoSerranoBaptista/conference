@@ -33,7 +33,8 @@ export const facts = {
   language: 'English',
   base: 'Switzerland',
   places: ['Geneva', 'Bern', 'Zürich'],
-  price: { amount: 2950, currencies: ['EUR', 'CHF'] as const },
+  /** Shown once, in the Fee row of Dates and fees */
+  price: { amount: 2950, currency: 'EUR' },
   refund: 'Full refund after the first group meeting, with no questions asked',
 } as const
 
@@ -71,12 +72,13 @@ export function formatDate(iso: string, style: 'long' | 'short' = 'long') {
 
 const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
 
-/** "€2,950 or CHF 2,950" */
+/** "€2,950" */
 export function formatPrice() {
-  const amount = facts.price.amount.toLocaleString('en-GB')
-  return facts.price.currencies
-    .map((c) => (c === 'EUR' ? `€${amount}` : `${c} ${amount}`))
-    .join(' or ')
+  return facts.price.amount.toLocaleString('en-GB', {
+    style: 'currency',
+    currency: facts.price.currency,
+    maximumFractionDigits: 0,
+  })
 }
 
 const { cohort } = facts
