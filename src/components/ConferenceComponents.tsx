@@ -471,13 +471,6 @@ export function ConferenceJsonLd() {
         provider: { '@id': `${instituteUrl}/#organization` },
         areaServed: 'Worldwide',
         url: siteUrl,
-        offers: facts.price.currencies.map((currency) => ({
-          '@type': 'Offer',
-          price: String(facts.price.amount),
-          priceCurrency: currency,
-          availability: 'https://schema.org/LimitedAvailability',
-          validThrough: facts.cohort.decisionsBy,
-        })),
       },
     ],
   }
