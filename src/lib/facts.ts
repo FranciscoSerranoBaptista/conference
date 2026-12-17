@@ -47,6 +47,8 @@ export const links = {
   site: 'https://conference.landleadership.org',
   institute: 'https://www.landleadership.org',
   instituteProgrammes: 'https://www.landleadership.org/programmes',
+  request: '/spring-2027/training-request.pdf',
+  emailTemplate: '/spring-2027/request-email.txt',
   /** Where a first conversation is booked */
   booking: 'https://scheduler.zoom.us/francisco-baptista-z8i6jm/45-min-meeting',
   email: 'francisco@franciscobaptista.com',
