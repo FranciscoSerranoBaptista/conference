@@ -260,10 +260,6 @@ const questions = [
     'You can keep working with your coach. The group gives you a chance to hear how other people experience you as you listen, disagree, offer advice or hold back.',
   ],
   [
-    'Can my organisation pay?',
-    'Yes. We can invoice you or your organisation and include a purchase order number. Ask Francisco for a programme brief if someone else needs to approve the fee.',
-  ],
-  [
     'What stays confidential?',
     'What you say in the group and in private conversations stays private. We don’t send your employer a report about you, even if they pay.',
   ],
@@ -279,8 +275,13 @@ function Details() {
           <p className="label">{facts.cohort.name}</p>
           <h2>Dates and fees</h2>
           <p>
-            Decide by {phrases.decisionsBy}. If you need a programme brief for
-            your organisation, ask Francisco when you speak.
+            You and Francisco confirm your place together on a call by{' '}
+            {phrases.decisionsBy}.
+          </p>
+          <p>
+            <a className="action" href="#employer-funding">
+              Request funding from your employer ↓
+            </a>
           </p>
           <a className="action" href={links.booking}>
             Book a conversation →
@@ -400,8 +401,34 @@ export function ConferencePage() {
           <div className="container spread">
             <h2>Before you decide</h2>
             <div>
-              {questions.map(([question, answer], index) => (
-                <details key={question} open={index === 0}>
+              <details open>
+                <summary>Can my organisation pay?</summary>
+                <div id="employer-funding">
+                  <p>
+                    Yes. We can invoice you or your organisation and include a
+                    purchase order number. If you need approval, fill in the
+                    one-page request, save a copy and attach it to your email.
+                  </p>
+                  <p>
+                    <a className="action" href={links.request} download>
+                      Download the budget request (fillable PDF)
+                    </a>
+                    <br />
+                    <a className="action" href={links.emailTemplate}>
+                      Open the email template (plain text)
+                    </a>
+                  </p>
+                  <p>
+                    Employer approval covers the fee. Your place is only confirmed
+                    when you and Francisco agree on a call.{' '}
+                    <a className="action" href={links.booking}>
+                      Book a conversation →
+                    </a>
+                  </p>
+                </div>
+              </details>
+              {questions.map(([question, answer]) => (
+                <details key={question}>
                   <summary>{question}</summary>
                   <p>{answer}</p>
                 </details>
