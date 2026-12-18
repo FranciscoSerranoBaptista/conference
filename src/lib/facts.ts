@@ -3,7 +3,7 @@
  * place and number on the site is rendered from here; change a fact here
  * and nowhere else.
  *
- * Authority: ~/Documents/Agency-Francisco/client/conference-facts.md (v3.14).
+ * Authority: ~/Documents/Agency-Francisco/client/conference-facts.md (v3.15).
  * Other sites (landleadership.org, franciscobaptista.com) do not repeat
  * these facts; they link to conference.landleadership.org.
  */
@@ -20,7 +20,8 @@ export const facts = {
       '2027-09-16',
       '2027-10-14',
     ],
-    time: '14:00–15:30 CET',
+    /** Zürich local time: CET or CEST, whichever applies on the day */
+    time: '16:30–18:00 Zürich time',
     /** The day by which participants decide */
     decisionsBy: '2027-03-26',
   },
