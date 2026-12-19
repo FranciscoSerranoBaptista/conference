@@ -37,24 +37,24 @@ function Impression({ mark }: { mark: string }) {
 
 const reflections = [
   [
-    'What happened',
-    'What did you ask them to decide?',
-    'What happened just before the decision came back to you?',
+    'Where was the limit?',
+    'Which choices would you have stood behind, even if you disagreed?',
+    'What would have made you step in?',
   ],
   [
-    'What’s worth keeping',
-    'When has stepping in made a real difference?',
-    'What have you seen them do when you’ve left the decision with them?',
+    'What was at stake?',
+    'What could your colleague see that you couldn’t?',
+    'What would you still have to answer for if things went wrong?',
   ],
   [
-    'From the other side',
-    'What do you think they understood was theirs to decide?',
-    'What have they actually told you?',
+    'What did they hear?',
+    'What did you say when you handed over the decision?',
+    'Which choices did your colleague understand were theirs to make? How do you know?',
   ],
   [
     'Something to test',
-    'What could you leave entirely in their hands next time?',
-    'What would you expect to happen, and what would surprise you?',
+    'Ask your colleague when they felt free to act and when they needed to check with you.',
+    'What, if anything, would you change after hearing their answer?',
   ],
 ]
 
@@ -62,12 +62,13 @@ function Opening() {
   return (
     <section className="spread container opening" id="the-work">
       <div>
-        <Impression mark="B2" />
+        <Impression mark="FX8" />
         <p className="label">The Conference of the Birds</p>
         <h1>{phrases.question}</h1>
         <p>
-          I want them to make the call. I’m still the one who has to answer for
-          it.
+          You’re still accountable for the outcome. How do you tell when
+          there’s a risk you need to act on and when you’d simply have
+          chosen differently?
         </p>
         <p className="programme">{phrases.programme}</p>
         <a href="#details">
@@ -77,7 +78,7 @@ function Opening() {
       </div>
       <aside className="paper" aria-labelledby="moment">
         <p className="label">Take a moment</p>
-        <h2 id="moment">Think of a decision you thought you’d handed over.</h2>
+        <h2 id="moment">Think of a decision you handed over.</h2>
         {reflections.map(([label, first, second], index) => (
           <details key={label} name="reflection" open={index === 0}>
             <summary>{label}</summary>
@@ -100,7 +101,7 @@ function Group() {
         <div>
           <Impression mark="F1" />
           <p className="label">The group</p>
-          <h2>What did the others hear you say?</h2>
+          <h2>What did you leave them free to decide?</h2>
         </div>
         <div>
           <p>
@@ -109,8 +110,8 @@ function Group() {
             meant.
           </p>
           <p>
-            Would they have gone ahead? Or would they have come back to you for
-            approval?
+            Ask which choices they would have felt free to make. Where would
+            they have stopped to check with you?
           </p>
           <p>
             Part of you might want to give someone room to grow. Another part
@@ -123,9 +124,10 @@ function Group() {
             get to ask them which words gave them that impression.
           </p>
           <p>
-            <em>
-              Whose reading would you want to check when you get back to work?
-            </em>
+            Take their reading back to the person who made the decision.
+            What did they understand? Bring their answer to the next meeting.
+            The people who heard you the first time can now reconsider what
+            they heard.
           </p>
         </div>
       </div>
@@ -161,16 +163,22 @@ function Experience() {
           </p>
           <h3>Try something at work</h3>
           <p>
-            For instance, agree on a decision someone can make without checking
-            with you. Ask them afterwards when they felt free to act and when
-            they hesitated. Bring back what you both noticed.
+            Choose a decision with a colleague. Agree when they can go ahead
+            and when you need to be involved. Afterwards, compare what each of
+            you expected with what actually happened.
           </p>
           <h3>Take time on your own</h3>
           <p>
             You also have {facts.privateConversationsDuring} private{' '}
             {facts.privateConversationMinutes}-minute conversations with
-            Francisco during the programme. You can explore what came up for you
-            in the group and what’s changing at work.
+            Francisco during the programme. You can explore what made you
+            hesitate, what you chose to do and what you want to keep private.
+          </p>
+          <h3>Return to the same people</h3>
+          <p>
+            As you bring other decisions, the group can ask where they’ve
+            heard you draw a similar line before. Does the same risk apply
+            this time? What has changed for the people you lead?
           </p>
         </div>
       </div>
@@ -364,7 +372,7 @@ function ConferenceHeader() {
   return (
     <header className="masthead" data-theme="page">
       <div className="container top">
-        <Wordmark mark="B2" />
+        <Wordmark mark="FX8" />
         <nav aria-label="Programme">
           <a href="#the-work">The work</a>
           <a href="#the-group">The group</a>
@@ -439,7 +447,7 @@ export function ConferencePage() {
         <section data-theme="dark-raised">
           <div className="container spread">
             <div>
-              <Impression mark="B2" />
+              <Impression mark="FX8" />
               <h2>Which decision would you bring?</h2>
             </div>
             <div>

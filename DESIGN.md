@@ -14,7 +14,7 @@ The bird story is a reading of Attar. See “The Birds Set Out” in the C. S. N
 
 The dot between LAND and INSTITUTE is the stake in the ground. The stake is our purpose. Keep it fixed. The smaller impression sits low after the name. Use the original ink impressions whole, with no nesting. The same form can speak to parts of a person, relationships and the work itself.
 
-B2 follows the decision from the wordmark to the opening and closing invitation. F1 accompanies the group, H5 the conversation with Francisco and E8 the programme details. A2 signs the footer. D1, A4 and G4 represent Light, Dark and Automatic.
+FX8, the circle of thirty from the Attar studies, follows the decision from the wordmark to the opening and closing invitation. F1 accompanies the group, H5 the conversation with Francisco and E8 the programme details. A2 signs the footer. D1, A4 and G4 represent Light, Dark and Automatic.
 
 Use Earth and Dusk, with grain behind the words. Compare `src/styles/tokens.css`, the marks, type, appearance control and wordmark with the sibling Land Institute project when changing the identity. The site has its own copies so it builds independently.
 
