@@ -10,7 +10,7 @@ export const contentType = 'image/png'
 export default async function OpengraphImage() {
   const [bold, mark] = await Promise.all([
     readFile(join(process.cwd(), 'public/fonts/Calibre-Bold.otf')),
-    readFile(join(process.cwd(), 'public/marks/B2.png')),
+    readFile(join(process.cwd(), 'public/marks/FX8.png')),
   ])
   return new ImageResponse(
     <div
@@ -46,7 +46,7 @@ export default async function OpengraphImage() {
           justifyContent: 'space-between',
         }}
       >
-        <span style={{ width: 775, fontSize: 92, lineHeight: 0.98 }}>
+        <span style={{ width: 775, fontSize: 82, lineHeight: 0.98 }}>
           {phrases.question}
         </span>
         <img

@@ -90,7 +90,7 @@ const lastSession = cohort.sessions[cohort.sessions.length - 1]
 
 /** Ready-made phrases, so the copy never retypes a fact */
 export const phrases = {
-  question: 'Why does the decision keep coming back to me?',
+  question: 'Can I stand behind a decision I wouldn’t have made myself?',
   length: capitalise(facts.length),
   groupSize: capitalise(facts.groupSize),
   privateDuring: capitalise(facts.privateConversationsDuring),
@@ -105,5 +105,5 @@ export const phrases = {
   /** "Six", from the number of sessions */
   meetingCount: capitalise(numberWords[cohort.sessions.length]),
   /** The one-line description used in metadata, the hero and the social card */
-  programme: `A ${facts.length.replace(' ', '-').replace(/s$/, '')} ${facts.delivery} peer group for directors and senior leaders learning to remain accountable without holding everything themselves.`,
+  programme: `A ${facts.length.replace(' ', '-').replace(/s$/, '')} ${facts.delivery} programme for directors and senior leaders. Work with the same small group on decisions you share with others and still have to answer for.`,
 }
