@@ -144,8 +144,8 @@ function Experience() {
           <h2>{phrases.length} with the same group of leaders</h2>
           <p>
             {phrases.groupSize} directors and senior leaders from different
-            industries meet {facts.delivery}. We avoid putting colleagues from
-            the same company in one group.
+            industries meet {facts.delivery}. Two people from
+            the same company can join if they don’t work together and both agree.
           </p>
           <p>We ask everyone to come to each meeting. We don’t record them.</p>
         </div>
@@ -247,7 +247,7 @@ const detailRows = [
   ['Group size', `${phrases.groupSize} leaders`],
   [
     'Composition',
-    'Mixed industries by design. We avoid placing colleagues from the same company in one group.',
+    'We mix industries. Two people from the same company can join if they don’t work together and both agree.',
   ],
   ['Language', facts.language],
   ['Fee', `${phrases.price} for one person`],
