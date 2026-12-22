@@ -28,7 +28,7 @@ export const facts = {
   length: 'six months',
   groupSize: 'six to eight',
   groupMeetingMinutes: 90,
-  privateConversationMinutes: 30,
+  privateConversationMinutes: 60,
   privateConversationsDuring: 'two',
   delivery: 'online',
   language: 'English',
