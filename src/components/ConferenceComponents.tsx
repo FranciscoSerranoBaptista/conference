@@ -234,7 +234,7 @@ const detailRows = [
     'Meeting dates',
     `${phrases.sessionList} ${facts.cohort.sessions[0].slice(0, 4)}, ${facts.cohort.time}`,
   ],
-  ['Decide by', phrases.decisionsBy],
+  ['Last day to join', phrases.lastDayToJoin],
   ['Length', phrases.length],
   [
     'Group meetings',
@@ -261,7 +261,7 @@ const questions = [
   ],
   [
     'When would you suggest something else?',
-    'If you need immediate support in a crisis, a course in a specific skill or help with a performance issue your employer has raised, tell Francisco when you speak. The group is designed for people who choose to take part.',
+    'If you need immediate support in a crisis, a course in a specific skill or help with a performance issue your employer has raised, book a conversation with Francisco before you join. The group is designed for people who choose to take part.',
   ],
   [
     'What if I already have a coach?',
@@ -271,7 +271,10 @@ const questions = [
     'What stays confidential?',
     'What you say in the group and in private conversations stays private. We don’t send your employer a report about you, even if they pay.',
   ],
-  ['What if I change my mind?', facts.refund + '.'],
+  [
+    'What if I change my mind?',
+    `${facts.refund}. If the group doesn’t go ahead, you get your money back.`,
+  ],
 ]
 
 function Details() {
@@ -283,16 +286,22 @@ function Details() {
           <p className="label">{facts.cohort.name}</p>
           <h2>Dates and fees</h2>
           <p>
-            You and Francisco confirm your place together on a call by{' '}
-            {phrases.decisionsBy}.
+            Join and pay by card by {phrases.lastDayToJoin}, as long as there
+            are places. To pay by bank transfer,{' '}
+            <a href={`mailto:${links.email}`}>write to Francisco</a> first.
           </p>
           <p>
-            <a className="action" href="#employer-funding">
-              Request funding from your employer ↓
+            <a className="action" href={links.join}>
+              Join now →
             </a>
           </p>
-          <a className="action" href={links.booking}>
-            Book a conversation →
+          <p>
+            <a className="action" href={links.booking}>
+              Book a conversation →
+            </a>
+          </p>
+          <a className="action" href="#employer-funding">
+            Request funding from your employer ↓
           </a>
         </div>
         <dl>
@@ -427,11 +436,10 @@ export function ConferencePage() {
                     </a>
                   </p>
                   <p>
-                    Employer approval covers the fee. Your place is only confirmed
-                    when you and Francisco agree on a call.{' '}
-                    <a className="action" href={links.booking}>
-                      Book a conversation →
-                    </a>
+                    Approval alone doesn’t hold a place. Once you have it, join
+                    and pay by card, or{' '}
+                    <a href={`mailto:${links.email}`}>write to Francisco</a> for
+                    an invoice. He’ll confirm your place by email.
                   </p>
                 </div>
               </details>
@@ -452,12 +460,17 @@ export function ConferencePage() {
             </div>
             <div>
               <p>
-                Start with a private conversation with Francisco. Tell him what
-                happened and what you’re still turning over. You’ll decide
-                together whether to join the group.
+                You can talk to Francisco in private first. Tell him what
+                happened and what you’re still turning over, and decide together
+                whether to join the group. If you already know, join now.
               </p>
-              <a className="action" href={links.booking}>
-                Book a conversation →
+              <p>
+                <a className="action" href={links.booking}>
+                  Book a conversation →
+                </a>
+              </p>
+              <a className="action" href={links.join}>
+                Join now →
               </a>
               <p className="contact">
                 Or write to <a href={`mailto:${links.email}`}>{links.email}</a>

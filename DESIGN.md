@@ -20,4 +20,4 @@ Use Earth and Dusk, with grain behind the words. Compare `src/styles/tokens.css`
 
 ## Review
 
-Run `npm run build`. Check the wordmark, reflection, booking link, meeting dates, fees, artwork and social image. Test keyboard access, a narrow phone and desktop. Check both explicit appearances and returning to Automatic. Never submit a booking as a test.
+Run `npm run build`. Check the wordmark, reflection, booking link, "Join now" link, `/facts.json`, meeting dates, fees, artwork and social image. Test keyboard access, a narrow phone and desktop. Check both explicit appearances and returning to Automatic. Never submit a booking as a test.
