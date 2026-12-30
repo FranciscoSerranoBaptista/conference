@@ -22,8 +22,8 @@ export const facts = {
     ],
     /** Zürich local time: CET or CEST, whichever applies on the day */
     time: '16:30–18:00 Zürich time',
-    /** The day by which participants decide */
-    decisionsBy: '2027-03-26',
+    /** Counts until midnight in Zürich */
+    lastDayToJoin: '2027-03-26',
   },
   length: 'six months',
   groupSize: 'six to eight',
@@ -36,8 +36,11 @@ export const facts = {
   places: ['Geneva', 'Bern', 'Zürich'],
   /** Shown once, in the Fee row of Dates and fees */
   price: { amount: 2950, currency: 'EUR' },
-  refund: 'Full refund after the first group meeting, with no questions asked',
+  refund: 'Full refund at any time before the second group meeting, with no questions asked',
 } as const
+
+/** "spring-2027": names the group in files.json, facts.json and the shop. Never change it for a group. */
+export const cohortId = facts.cohort.name.toLowerCase().replace(/\s+/g, '-')
 
 /**
  * Every address the site links to, written once. Change a link here and
@@ -50,6 +53,8 @@ export const links = {
   instituteProgrammes: 'https://www.landleadership.org/programmes',
   request: '/spring-2027/training-request.pdf',
   emailTemplate: '/spring-2027/request-email.txt',
+  /** Where a place is paid for. The product in the shop must have this address. */
+  join: `https://shop.landleadership.org/p/conference-of-the-birds-${cohortId}`,
   /** Where a first conversation is booked */
   booking: 'https://scheduler.zoom.us/francisco-baptista-z8i6jm/45-min-meeting',
   email: 'francisco@franciscobaptista.com',
@@ -98,7 +103,7 @@ export const phrases = {
   startsOn: formatDate(firstSession),
   startsShort: formatDate(firstSession, 'short'),
   endsOn: formatDate(lastSession),
-  decisionsBy: formatDate(cohort.decisionsBy),
+  lastDayToJoin: formatDate(cohort.lastDayToJoin),
   sessionList: cohort.sessions.map((d) => formatDate(d, 'short')).join(' · '),
   price: formatPrice(),
   places: facts.places.join(' • '),

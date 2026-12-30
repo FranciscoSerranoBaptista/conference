@@ -1,4 +1,4 @@
-import { facts, links, phrases } from '@/lib/facts'
+import { cohortId, facts, links, phrases } from '@/lib/facts'
 
 /**
  * The programme's group meetings, for the Institute's files site
@@ -27,7 +27,7 @@ export function GET() {
   return Response.json({
     version: 1,
     items: facts.cohort.sessions.map((day, i) => ({
-      id: `${facts.cohort.name.toLowerCase().replace(/\s+/g, '-')}-meeting-${i + 1}`,
+      id: `${cohortId}-meeting-${i + 1}`,
       kind: 'event',
       title: `${ordinals[i]} group meeting`,
       question: phrases.question,
