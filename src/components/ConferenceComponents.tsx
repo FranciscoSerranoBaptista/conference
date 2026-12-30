@@ -349,6 +349,14 @@ function Facilitator() {
         <Impression mark="H5" />
         <p className="label">Who leads the group?</p>
         <h2>Francisco Baptista</h2>
+        <Image
+          className="portrait"
+          src="/brand/assets/francisco-baptista.jpg"
+          alt="Francisco Baptista"
+          width={1200}
+          height={1500}
+          sizes="(max-width: 400px) 60vw, 260px"
+        />
       </div>
       <div>
         <p>

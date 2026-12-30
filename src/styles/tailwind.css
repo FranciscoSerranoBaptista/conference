@@ -214,6 +214,10 @@ main a:hover,
   align-items: start;
   text-wrap: pretty;
 }
+.portrait {
+  width: min(60%, 260px);
+  height: auto;
+}
 .ruled {
   border-top: 1px solid var(--color-rule);
 }
