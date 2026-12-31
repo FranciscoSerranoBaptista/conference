@@ -1,6 +1,6 @@
 # The Conference of the Birds
 
-The Conference is a programme of the Land Institute for Leadership Practice. Give a director a chance to experience the work before deciding whether to join. Keep programme dates, fees, group size and booking links in `src/lib/facts.ts`. Check them against the programme owner’s record before changing them.
+The Conference is a programme of the Land Institute for Leadership Practice. Give a director a chance to experience the work before deciding whether to join. The group’s dates, fee, refund words and booking link are edited in the shop’s admin; `src/lib/facts.ts` reads them from there and holds the rest, such as the group size. Check them against the programme owner’s record before changing them. After a change, also make `public/spring-2027/training-request.pdf` and `request-email.txt` again: they hold dates and the price as fixed text.
 
 ## What a visitor can do
 
@@ -20,4 +20,4 @@ Use Earth and Dusk, with grain behind the words. Compare `src/styles/tokens.css`
 
 ## Review
 
-Run `npm run build`. Check the wordmark, reflection, booking link, "Join now" link, `/facts.json`, meeting dates, fees, artwork and social image. Test keyboard access, a narrow phone and desktop. Check both explicit appearances and returning to Automatic. Never submit a booking as a test.
+Run `npm run build`. Check the wordmark, reflection, booking link, "Join now" link, `/files.json`, meeting dates, fees, artwork and social image. Test keyboard access, a narrow phone and desktop. Check both explicit appearances and returning to Automatic. Never submit a booking as a test.

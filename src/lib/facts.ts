@@ -1,30 +1,74 @@
 /**
- * The Conference's key facts, written once. Every date, price, deadline,
- * place and number on the site is rendered from here; change a fact here
- * and nowhere else.
+ * The Conference's key facts. The group's dates, price, refund words and
+ * booking address are edited in the shop's admin (shop.landleadership.org)
+ * and read from there. What describes the programme itself is written once,
+ * here.
  *
  * Authority: ~/Documents/Agency-Francisco/client/conference-facts.md (v3.15).
  * Other sites (landleadership.org, franciscobaptista.com) do not repeat
  * these facts; they link to conference.landleadership.org.
  */
 
+/** The group this site is about: the address of its product in the shop. Change it for the next group. */
+const SHOP_PRODUCT = 'https://shop.landleadership.org/p/conference-of-the-birds-spring-2027'
+
+/** What the shop publishes, with only what this site uses. */
+interface Group {
+  /** "spring-2027". The documents on the files site hang on it. */
+  id: string
+  /** "Spring 2027" */
+  name: string
+  /** Group meetings, ISO dates */
+  sessions: [string, ...string[]]
+  /** Zürich local time, such as "16:30–18:00 Zürich time" */
+  time: string
+  /** Counts until midnight in Zürich */
+  lastDayToJoin: string
+  price: { amount: number; currency: string }
+  refund: string
+  /** Where a first conversation is booked */
+  booking: string
+}
+
+const isDay = (value: unknown): value is string =>
+  typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)
+
+/**
+ * Throws when the shop gives no usable answer. Then a build stops, and a page
+ * that is already online stays as it was: no wrong date or price is ever shown.
+ */
+async function loadGroup(): Promise<Group> {
+  const address = `${SHOP_PRODUCT}/facts.json`
+  const response = await fetch(address, { next: { revalidate: 300 } })
+  if (!response.ok) {
+    throw new Error(`${address} answered ${response.status}. The programme must be active in the shop, with its dates and terms.`)
+  }
+  const f = await response.json()
+  const texts = [f.group, f.cohort, f.refund, f.price?.currency]
+  if (
+    f.version !== 1 ||
+    !texts.every((text) => typeof text === 'string' && text) ||
+    !Array.isArray(f.sessions) || f.sessions.length === 0 || !f.sessions.every(isDay) ||
+    !isDay(f.lastDayToJoin) ||
+    typeof f.time !== 'string' || !/^\d{2}:\d{2}/.test(f.time) ||
+    typeof f.price.amount !== 'number' ||
+    typeof f.bookingUrl !== 'string' || !f.bookingUrl.startsWith('https://')
+  ) {
+    throw new Error(`${address} does not hold what this site needs`)
+  }
+  return {
+    id: f.group,
+    name: f.cohort,
+    sessions: f.sessions,
+    time: f.time,
+    lastDayToJoin: f.lastDayToJoin,
+    price: f.price,
+    refund: f.refund,
+    booking: f.bookingUrl,
+  }
+}
+
 export const facts = {
-  cohort: {
-    name: 'Spring 2027',
-    /** Group sessions, ISO dates. August is skipped. */
-    sessions: [
-      '2027-04-15',
-      '2027-05-20',
-      '2027-06-17',
-      '2027-07-15',
-      '2027-09-16',
-      '2027-10-14',
-    ],
-    /** Zürich local time: CET or CEST, whichever applies on the day */
-    time: '16:30–18:00 Zürich time',
-    /** Counts until midnight in Zürich */
-    lastDayToJoin: '2027-03-26',
-  },
   length: 'six months',
   groupSize: 'six to eight',
   groupMeetingMinutes: 90,
@@ -34,13 +78,7 @@ export const facts = {
   language: 'English',
   base: 'Switzerland',
   places: ['Geneva', 'Bern', 'Zürich'],
-  /** Shown once, in the Fee row of Dates and fees */
-  price: { amount: 2950, currency: 'EUR' },
-  refund: 'Full refund at any time before the second group meeting, with no questions asked',
 } as const
-
-/** "spring-2027": names the group in files.json, facts.json and the shop. Never change it for a group. */
-export const cohortId = facts.cohort.name.toLowerCase().replace(/\s+/g, '-')
 
 /**
  * Every address the site links to, written once. Change a link here and
@@ -53,10 +91,8 @@ export const links = {
   instituteProgrammes: 'https://www.landleadership.org/programmes',
   request: '/spring-2027/training-request.pdf',
   emailTemplate: '/spring-2027/request-email.txt',
-  /** Where a place is paid for. The product in the shop must have this address. */
-  join: `https://shop.landleadership.org/p/conference-of-the-birds-${cohortId}`,
-  /** Where a first conversation is booked */
-  booking: 'https://scheduler.zoom.us/francisco-baptista-z8i6jm/45-min-meeting',
+  /** Where a place is paid for */
+  join: SHOP_PRODUCT,
   email: 'francisco@franciscobaptista.com',
   francisco: 'https://www.franciscobaptista.com',
   linkedin: 'https://www.linkedin.com/in/franciscobaptistaexecutivecoach/',
@@ -81,17 +117,13 @@ export function formatDate(iso: string, style: 'long' | 'short' = 'long') {
 const numberWords = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten']
 
 /** "€2,950" */
-export function formatPrice() {
-  return facts.price.amount.toLocaleString('en-GB', {
+function formatPrice({ amount, currency }: Group['price']) {
+  return amount.toLocaleString('en-GB', {
     style: 'currency',
-    currency: facts.price.currency,
-    maximumFractionDigits: 0,
+    currency,
+    maximumFractionDigits: Number.isInteger(amount) ? 0 : 2,
   })
 }
-
-const { cohort } = facts
-const firstSession = cohort.sessions[0]
-const lastSession = cohort.sessions[cohort.sessions.length - 1]
 
 /** Ready-made phrases, so the copy never retypes a fact */
 export const phrases = {
@@ -100,15 +132,23 @@ export const phrases = {
   groupSize: capitalise(facts.groupSize),
   privateDuring: capitalise(facts.privateConversationsDuring),
   delivery: capitalise(facts.delivery),
-  startsOn: formatDate(firstSession),
-  startsShort: formatDate(firstSession, 'short'),
-  endsOn: formatDate(lastSession),
-  lastDayToJoin: formatDate(cohort.lastDayToJoin),
-  sessionList: cohort.sessions.map((d) => formatDate(d, 'short')).join(' · '),
-  price: formatPrice(),
   places: facts.places.join(' • '),
-  /** "Six", from the number of sessions */
-  meetingCount: capitalise(numberWords[cohort.sessions.length]),
   /** The one-line description used in metadata, the hero and the social card */
   programme: `A ${facts.length.replace(' ', '-').replace(/s$/, '')} ${facts.delivery} programme for directors and senior leaders. Work with the same small group on decisions you share with others and still have to answer for.`,
 }
+
+/** The group's facts from the shop, with the phrases made of them. */
+export async function getGroup() {
+  const group = await loadGroup()
+  return {
+    ...group,
+    startsOn: formatDate(group.sessions[0]),
+    lastDay: formatDate(group.lastDayToJoin),
+    sessionList: group.sessions.map((d) => formatDate(d, 'short')).join(' · '),
+    priceText: formatPrice(group.price),
+    /** "Six", from the number of meetings */
+    meetingCount: capitalise(numberWords[group.sessions.length] ?? String(group.sessions.length)),
+  }
+}
+
+export type GroupFacts = Awaited<ReturnType<typeof getGroup>>

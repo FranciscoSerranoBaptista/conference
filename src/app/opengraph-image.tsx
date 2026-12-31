@@ -1,14 +1,15 @@
 import { ImageResponse } from 'next/og'
 import { readFile } from 'node:fs/promises'
 import { join } from 'node:path'
-import { phrases } from '@/lib/facts'
+import { getGroup, phrases } from '@/lib/facts'
 
 export const alt = `The Conference of the Birds. ${phrases.question} A Land Institute programme.`
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
 export default async function OpengraphImage() {
-  const [bold, mark] = await Promise.all([
+  const [group, bold, mark] = await Promise.all([
+    getGroup(),
     readFile(join(process.cwd(), 'public/fonts/Calibre-Bold.otf')),
     readFile(join(process.cwd(), 'public/marks/FX8.png')),
   ])
@@ -56,7 +57,7 @@ export default async function OpengraphImage() {
           alt=""
         />
       </div>
-      <span style={{ fontSize: 36 }}>Starts {phrases.startsOn}</span>
+      <span style={{ fontSize: 36 }}>Starts {group.startsOn}</span>
     </div>,
     { ...size, fonts: [{ name: 'Calibre', data: bold, weight: 700 }] },
   )
