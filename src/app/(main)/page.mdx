@@ -1,9 +1,9 @@
 import { ConferencePage } from '@/components/ConferenceComponents'
-import { links, phrases } from '@/lib/facts'
+import { getGroup, links, phrases } from '@/lib/facts'
 
-export const metadata = {
+export const generateMetadata = async () => ({
   title: 'The Conference of the Birds | A Land Institute programme',
-  description: `${phrases.programme} First meeting ${phrases.startsOn}.`,
+  description: `${phrases.programme} First meeting ${(await getGroup()).startsOn}.`,
   alternates: {
     canonical: links.site,
   },
@@ -21,6 +21,6 @@ export const metadata = {
     title: phrases.question,
     description: `The Conference of the Birds. ${phrases.programme} A Land Institute programme.`,
   },
-}
+})
 
 <ConferencePage />

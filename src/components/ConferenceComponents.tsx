@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import { AppearanceToggle } from './AppearanceToggle'
 import word from './Wordmark.module.css'
-import { facts, links, phrases } from '@/lib/facts'
+import { facts, getGroup, links, phrases, type GroupFacts } from '@/lib/facts'
 
 const instituteUrl = links.institute
 const siteUrl = links.site
@@ -58,7 +58,7 @@ const reflections = [
   ],
 ]
 
-function Opening() {
+function Opening({ group }: { group: GroupFacts }) {
   return (
     <section className="spread container opening" id="the-work">
       <div>
@@ -72,7 +72,7 @@ function Opening() {
         </p>
         <p className="programme">{phrases.programme}</p>
         <a href="#details">
-          Starts {phrases.startsOn}{' '}
+          Starts {group.startsOn}{' '}
           <span className="dates">Dates and fees →</span>
         </a>
       </div>
@@ -228,17 +228,17 @@ function Birds() {
   )
 }
 
-const detailRows = [
-  ['Next group', `${facts.cohort.name}. First meeting ${phrases.startsOn}`],
+const detailRows = (group: GroupFacts) => [
+  ['Next group', `${group.name}. First meeting ${group.startsOn}`],
   [
     'Meeting dates',
-    `${phrases.sessionList} ${facts.cohort.sessions[0].slice(0, 4)}, ${facts.cohort.time}`,
+    `${group.sessionList} ${group.sessions[0].slice(0, 4)}, ${group.time}`,
   ],
-  ['Last day to join', phrases.lastDayToJoin],
+  ['Last day to join', group.lastDay],
   ['Length', phrases.length],
   [
     'Group meetings',
-    `${phrases.meetingCount} ${facts.delivery} meetings, ${facts.groupMeetingMinutes} minutes each`,
+    `${group.meetingCount} ${facts.delivery} meetings, ${facts.groupMeetingMinutes} minutes each`,
   ],
   [
     'Private conversations',
@@ -250,11 +250,11 @@ const detailRows = [
     'We mix industries. Two people from the same company can join if they don’t work together and both agree.',
   ],
   ['Language', facts.language],
-  ['Fee', `${phrases.price} for one person`],
-  ['Refund', facts.refund],
+  ['Fee', `${group.priceText} for one person`],
+  ['Refund', group.refund],
 ]
 
-const questions = [
+const questions = (group: GroupFacts) => [
   [
     'Who is this for?',
     'Directors and senior leaders who want to examine their own part in a situation at work. You’ll need a decision or conversation you’re willing to bring to the group and room to try something between meetings.',
@@ -273,20 +273,20 @@ const questions = [
   ],
   [
     'What if I change my mind?',
-    `${facts.refund}. If the group doesn’t go ahead, you get your money back.`,
+    `${group.refund}. If the group doesn’t go ahead, you get your money back.`,
   ],
 ]
 
-function Details() {
+function Details({ group }: { group: GroupFacts }) {
   return (
     <section id="details" className="ruled">
       <div className="container spread">
         <div>
           <Impression mark="E8" />
-          <p className="label">{facts.cohort.name}</p>
+          <p className="label">{group.name}</p>
           <h2>Dates and fees</h2>
           <p>
-            Join and pay by card by {phrases.lastDayToJoin}, as long as there
+            Join and pay by card by {group.lastDay}, as long as there
             are places. To pay by bank transfer,{' '}
             <a href={`mailto:${links.email}`}>write to Francisco</a> first.
           </p>
@@ -296,7 +296,7 @@ function Details() {
             </a>
           </p>
           <p>
-            <a className="action" href={links.booking}>
+            <a className="action" href={group.booking}>
               Book a conversation →
             </a>
           </p>
@@ -305,7 +305,7 @@ function Details() {
           </a>
         </div>
         <dl>
-          {detailRows.map(([term, detail]) => (
+          {detailRows(group).map(([term, detail]) => (
             <div key={term}>
               <dt>{term}</dt>
               <dd>{detail}</dd>
@@ -385,7 +385,7 @@ function Facilitator() {
   )
 }
 
-function ConferenceHeader() {
+function ConferenceHeader({ group }: { group: GroupFacts }) {
   return (
     <header className="masthead" data-theme="page">
       <div className="container top">
@@ -398,7 +398,7 @@ function ConferenceHeader() {
         </nav>
         <a
           className="book"
-          href={links.booking}
+          href={group.booking}
           aria-label="Book a conversation with Francisco"
         >
           Book<span> a conversation</span> →
@@ -409,19 +409,20 @@ function ConferenceHeader() {
   )
 }
 
-export function ConferencePage() {
+export async function ConferencePage() {
+  const group = await getGroup()
   return (
     <>
       <ConferenceJsonLd />
-      <ConferenceHeader />
+      <ConferenceHeader group={group} />
       <main>
-        <Opening />
+        <Opening group={group} />
         <Group />
         <Experience />
         <Birds />
         <Proof />
         <Facilitator />
-        <Details />
+        <Details group={group} />
         <section className="ruled">
           <div className="container spread">
             <h2>Before you decide</h2>
@@ -451,7 +452,7 @@ export function ConferencePage() {
                   </p>
                 </div>
               </details>
-              {questions.map(([question, answer]) => (
+              {questions(group).map(([question, answer]) => (
                 <details key={question}>
                   <summary>{question}</summary>
                   <p>{answer}</p>
@@ -473,7 +474,7 @@ export function ConferencePage() {
                 whether to join the group. If you already know, join now.
               </p>
               <p>
-                <a className="action" href={links.booking}>
+                <a className="action" href={group.booking}>
                   Book a conversation →
                 </a>
               </p>
